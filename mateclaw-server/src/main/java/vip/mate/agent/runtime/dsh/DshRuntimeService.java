@@ -48,7 +48,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *
  * <p>The runtime is intentionally an external process. This keeps the Node
  * plugin graph out of the Spring classpath and lets deployments pin the DSH
- * runtime independently from MateClaw.</p>
+ * runtime independently from sie-master.</p>
  */
 @Service
 @Slf4j
@@ -250,7 +250,7 @@ public class DshRuntimeService implements AgentRuntimeProvider {
                         workingDirectory == null ? resolveWorkingDirectory(null, configuration) : workingDirectory,
                         Map.of());
                 // Each prompt runs in a fresh child process. DSH persists its
-                // own session log, so reusing the MateClaw conversation id
+                // own session log, so reusing the sie-master conversation id
                 // would make the next turn look like a conflicting live session.
                 String dshSessionId = conversationId + "-" + UUID.randomUUID();
                 Files.createDirectories(session.workingDirectory());

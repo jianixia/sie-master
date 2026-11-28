@@ -14,7 +14,7 @@ import java.nio.ByteOrder;
  * precise local error instead of an empty transcript.
  *
  * <p>Limitations: handles only the canonical 44-byte WAV layout produced by
- * MateClaw's WavRecorder. WAVs with extra chunks (LIST, JUNK, …) before the
+ * sie-master's WavRecorder. WAVs with extra chunks (LIST, JUNK, …) before the
  * data chunk would need a chunk-walking parser. Callers should gate on
  * {@link #isCanonicalWav} and skip the diagnostics for anything else,
  * rather than treating non-WAV input as an error.
@@ -30,7 +30,7 @@ public final class WavPcmExtractor {
     private WavPcmExtractor() {}
 
     /**
-     * True only for the 44-byte PCM16/mono layout produced by MateClaw's web
+     * True only for the 44-byte PCM16/mono layout produced by sie-master's web
      * recorder. Stereo WAVs and files with extra chunks are still valid audio,
      * but callers must send them directly to STT instead of applying the
      * mono-specific sample math in this helper.

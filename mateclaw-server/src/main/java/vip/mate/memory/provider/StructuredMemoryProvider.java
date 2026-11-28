@@ -15,7 +15,7 @@ import java.util.List;
  * Tool beans (StructuredMemoryTool) are auto-discovered by ToolRegistry's
  * component scan, so getToolBeans() returns empty.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

@@ -6,7 +6,7 @@ package vip.mate.plugin.mem0;
  * Sync failures are caught by {@link Mem0Provider}; recall failures propagate
  * to the platform provider boundary for timeout/circuit-breaker accounting.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 class Mem0Exception extends RuntimeException {
 

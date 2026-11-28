@@ -1,4 +1,4 @@
-# MateClaw Desktop - Build & Publish Scripts
+# sie-master Desktop - Build & Publish Scripts
 
 ## Scripts
 
@@ -153,12 +153,12 @@ resources/app.jar            resources/jre/{os}-{arch}/
                     |
                     v
               release/
-              ├── MateClaw_1.0.0_arm64.dmg
-              ├── MateClaw_1.0.0_x64.dmg
-              ├── MateClaw_1.0.0_arm64.zip
-              ├── MateClaw_1.0.0_x64.zip
-              ├── MateClaw_1.0.0_arm64_Setup.exe
-              ├── MateClaw_1.0.0_x64_Setup.exe
+              ├── sie-master_1.0.0_arm64.dmg
+              ├── sie-master_1.0.0_x64.dmg
+              ├── sie-master_1.0.0_arm64.zip
+              ├── sie-master_1.0.0_x64.zip
+              ├── sie-master_1.0.0_arm64_Setup.exe
+              ├── sie-master_1.0.0_x64_Setup.exe
               ├── latest-mac.yml
               └── latest.yml
                     |

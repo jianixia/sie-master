@@ -123,7 +123,7 @@ springdoc:
   # 把单个嵌套 query 参数对象（如分页 wrapper）拍平成独立字段，减少 schema 噪音
   default-flat-param-object: true
 
-# MateClaw 自定义配置
+# sie-master 自定义配置
 mateclaw:
   execution-evidence:
     # Observe receipts only. Enforcement requires managed verification scopes and is not available yet.
@@ -179,7 +179,7 @@ mateclaw:
     # SpringDoc OpenAPI 元信息（驱动 /swagger-ui.html 与 /v3/api-docs）。
     # server-url 留空时由 SpringDoc 从请求 host 推导，避免 Try it out 打到错误地址。
     # 生产若需固定，通过 MATECLAW_OPENAPI_SERVER_URL 覆盖（如 https://mate.example.com）。
-    title: ${MATECLAW_OPENAPI_TITLE:MateClaw REST API}
+    title: ${MATECLAW_OPENAPI_TITLE:sie-master REST API}
     version: ${MATECLAW_OPENAPI_VERSION:1.0}
     server-url: ${MATECLAW_OPENAPI_SERVER_URL:}
     # description 留空则使用 OpenApiConfig 中的内置默认描述
@@ -420,7 +420,7 @@ mateclaw:
     # default bound prevents abandoned background children from running forever.
     async-timeout-seconds: 3600
 
-# MateClaw Agent 配置
+# sie-master Agent 配置
 mate:
   decision:
     mode: SHADOW

@@ -12,7 +12,7 @@ import java.util.Map;
  * or supplied as the built-in default by
  * {@link WikiPageTypeProfileService}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)

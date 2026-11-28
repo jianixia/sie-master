@@ -13,7 +13,7 @@ import java.util.List;
  * Configuration for the skill lifecycle curator — the daily job that moves
  * idle, agent-created skills through {@code active -> stale -> archived}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Validated

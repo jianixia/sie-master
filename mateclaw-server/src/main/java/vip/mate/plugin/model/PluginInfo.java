@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Plugin info DTO for REST API responses.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Builder

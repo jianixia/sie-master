@@ -31,7 +31,7 @@ class AuthServiceJwtSecretTest {
 
     @Test
     void rejectsTokensSignedWithThePreviousApplicationDefaultAfterRotation() {
-        String previousSecret = "MateClaw-JWT-Secret-Key-2024-Please-Change-In-Production";
+        String previousSecret = "sie-master-JWT-Secret-Key-2024-Please-Change-In-Production";
         AuthService authService = authServiceWithSecret(ROTATED_SECRET);
 
         assertNull(authService.parseClaims(forgeAdminToken(previousSecret.getBytes(StandardCharsets.UTF_8))));
@@ -39,7 +39,7 @@ class AuthServiceJwtSecretTest {
 
     @Test
     void rejectsTokensSignedWithThePreviousServiceFallbackAfterRotation() {
-        String previousSecret = "MateClaw-Secret-Key-2024-Very-Long-String";
+        String previousSecret = "sie-master-Secret-Key-2024-Very-Long-String";
         AuthService authService = authServiceWithSecret(ROTATED_SECRET);
 
         assertNull(authService.parseClaims(forgeAdminToken(previousSecret.getBytes(StandardCharsets.UTF_8))));

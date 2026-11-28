@@ -31,7 +31,7 @@ import java.util.concurrent.TimeUnit;
  * 使用 Edge 浏览器内置的 TTS WebSocket 协议。
  * 自动根据文本语言选择中文或英文语音。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * RFC-023: Skill 自动合成配置
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @ConfigurationProperties(prefix = "mate.skill.synthesis")

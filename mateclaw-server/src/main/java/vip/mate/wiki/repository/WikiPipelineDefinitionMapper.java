@@ -7,7 +7,7 @@ import vip.mate.wiki.model.WikiPipelineDefinitionEntity;
 /**
  * Mapper for {@link WikiPipelineDefinitionEntity}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface WikiPipelineDefinitionMapper extends BaseMapper<WikiPipelineDefinitionEntity> {

@@ -30,9 +30,9 @@ Changes after v3.0.0:
 
 ## 3.0.0 — 2026-10-26
 
-3.0.0 upgrades to Java 21, Spring Boot 4 and Spring AI 2. AgentScope 2 drives ReAct and plan-step execution loops; MateClaw retains approvals, permissions, Goals, SSE and persistence.
+3.0.0 upgrades to Java 21, Spring Boot 4 and Spring AI 2. AgentScope 2 drives ReAct and plan-step execution loops; sie-master retains approvals, permissions, Goals, SSE and persistence.
 
-Release date: **2026-10-26**. These notes cover the 3.0.0 stable release. Source and package versions are `3.0.0`; download published packages from [GitHub Releases](https://github.com/mateaix/mateclaw/releases).
+Release date: **2026-10-26**. These notes cover the 3.0.0 stable release. Source and package versions are `3.0.0`; download published packages from [GitHub Releases](https://github.com/mateaix/sie-master/releases).
 
 - MyBatis Plus 3.5.17 with the Boot 4 starter; MCP SDK 0.18.3.
 - Native DashScope chat/embedding adapters; native speech SDK retained.

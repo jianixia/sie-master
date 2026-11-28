@@ -21,7 +21,7 @@ import java.util.Map;
  * {@code Authorization: Bot <token>}. Same proxy semantics as
  * {@link TelegramVerifier}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component
@@ -55,7 +55,7 @@ public class DiscordVerifier implements ChannelVerifier {
                 .uri(URI.create(API_URL))
                 .timeout(TIMEOUT)
                 .header("Authorization", "Bot " + botToken)
-                .header("User-Agent", "MateClaw-Verifier/1.0 (+https://claw.mate.vip)")
+                .header("User-Agent", "sie-master-Verifier/1.0 (+https://claw.mate.vip)")
                 .GET()
                 .build();
 

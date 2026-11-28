@@ -89,7 +89,7 @@ class AgentGraphBuilderSearchGuidanceTest {
         String prompt = invokeBuildEnhancedPrompt(entity, false, Set.of());
         assertTrue(prompt.contains("Scoped agent identity"));
         assertTrue(prompt.contains("## 关于你"));
-        assertTrue(prompt.contains("MateClaw"));
+        assertTrue(prompt.contains("sie-master"));
         assertFalse(prompt.contains("## About You"));
         assertFalse(prompt.contains("Workspace Memory Guidelines"));
         assertFalse(prompt.contains("MCP Tool Naming"));
@@ -99,12 +99,12 @@ class AgentGraphBuilderSearchGuidanceTest {
         ReflectionTestUtils.setField(builder, "i18nService", i18nFor("en"));
         String englishPrompt = prompt(false, Set.of());
         assertTrue(englishPrompt.contains("## About You"));
-        assertTrue(englishPrompt.contains("MateClaw"));
+        assertTrue(englishPrompt.contains("sie-master"));
 
         ReflectionTestUtils.setField(builder, "i18nService", null);
         String fallbackPrompt = prompt(false, Set.of());
         assertTrue(fallbackPrompt.contains("## About You"));
-        assertTrue(fallbackPrompt.contains("MateClaw"));
+        assertTrue(fallbackPrompt.contains("sie-master"));
     }
 
     private String prompt(boolean nativeSearch, Set<String> names) throws Exception {

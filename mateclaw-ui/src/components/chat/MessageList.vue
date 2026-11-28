@@ -14,7 +14,7 @@
               <div class="welcome-logo__glow"></div>
               <img src="/logo/sie-logo.svg" alt="赛意信息" class="welcome-logo__icon" />
             </div>
-            <h2 class="welcome-title">SIE-<span class="welcome-title-highlight">MASTER</span></h2>
+            <h2 class="welcome-title">sie-master</h2>
             <p class="welcome-subtitle">{{ subtitle }}</p>
             <div v-if="suggestions.length" class="welcome-suggestions">
               <button
@@ -192,7 +192,7 @@ const props = withDefaults(defineProps<Props>(), {
   loading: false,
   assistantIcon: '🤖',
   userIcon: 'U',
-  title: 'SIE-MASTER',
+  title: 'sie-master',
   subtitle: '',
   suggestions: () => [],
   autoScroll: true,

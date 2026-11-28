@@ -9,8 +9,8 @@
     <version>${revision}</version>
     <packaging>pom</packaging>
 
-    <name>MateClaw</name>
-    <description>MateClaw monorepo reactor and Maven parent</description>
+    <name>sie-master</name>
+    <description>sie-master monorepo reactor and Maven parent</description>
 
     <!-- Reactor modules. Keep plugin-api before consumers for predictable local builds. -->
     <modules>
@@ -22,7 +22,7 @@
     </modules>
 
     <properties>
-        <!-- MateClaw release version shared by all Maven modules. -->
+        <!-- sie-master release version shared by all Maven modules. -->
         <revision>3.2.0-SNAPSHOT</revision>
 
         <!-- Java -->
@@ -132,7 +132,7 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- ==================== MateClaw Modules ==================== -->
+            <!-- ==================== sie-master Modules ==================== -->
             <!-- Internal module dependencies share the same revision-controlled version. -->
             <dependency>
                 <groupId>vip.mate</groupId>

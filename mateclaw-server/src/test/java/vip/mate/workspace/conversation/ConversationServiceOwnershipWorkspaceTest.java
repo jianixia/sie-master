@@ -49,7 +49,7 @@ import static org.mockito.Mockito.when;
  *
  * <p>Pure-Mockito (no Spring context) so the test stays fast and isolated.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @ExtendWith(MockitoExtension.class)
 class ConversationServiceOwnershipWorkspaceTest {

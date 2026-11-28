@@ -64,7 +64,7 @@ class AnthropicSdkChatModelTest {
                     apiKey.set(exchange.getRequestHeaders().getFirst("x-api-key"));
                     authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
                     correlation.set(
-                            exchange.getRequestHeaders().getFirst("X-MateClaw-Anthropic-Request"));
+                            exchange.getRequestHeaders().getFirst("X-sie-master-Anthropic-Request"));
                     byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
                     exchange.getResponseHeaders().set("Content-Type", contentType);
                     exchange.sendResponseHeaders(status, frameDelayMillis == 0 ? bytes.length : 0);

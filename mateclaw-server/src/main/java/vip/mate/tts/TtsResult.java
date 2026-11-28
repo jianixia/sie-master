@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * TTS 语音合成结果
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Builder

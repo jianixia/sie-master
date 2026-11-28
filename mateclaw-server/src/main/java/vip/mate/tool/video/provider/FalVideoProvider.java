@@ -21,7 +21,7 @@ import java.util.Set;
  * <p>
  * API 文档: https://fal.ai/docs
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

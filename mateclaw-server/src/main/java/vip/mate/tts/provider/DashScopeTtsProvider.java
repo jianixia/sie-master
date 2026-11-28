@@ -23,7 +23,7 @@ import java.util.List;
  * 复用已有的 DashScope LLM provider 的 API Key。
  * API 文档: https://help.aliyun.com/zh/model-studio/developer-reference/cosyvoice-java-sdk
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

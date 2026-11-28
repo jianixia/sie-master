@@ -7,7 +7,7 @@ import vip.mate.channel.model.ChannelSessionEntity;
 /**
  * 渠道会话 Mapper
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface ChannelSessionMapper extends BaseMapper<ChannelSessionEntity> {

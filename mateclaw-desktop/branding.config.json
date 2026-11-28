@@ -1,9 +1,9 @@
 {
-  "name": "MateClaw",
+  "name": "sie-master",
   "tagline": "AI Personal Assistant",
-  "team": "MateClaw Team",
-  "copyright": "Copyright © 2026 MateClaw Team",
-  "appId": "vip.mate.mateclaw",
-  "githubUrl": "https://github.com/matevip/mateclaw",
-  "logoFile": "mateclaw_logo_s.png"
+  "team": "sie-master Team",
+  "copyright": "Copyright © 2026 sie-master Team",
+  "appId": "vip.mate.sie-master",
+  "githubUrl": "https://github.com/matevip/sie-master",
+  "logoFile": "sie-logo.svg"
 }

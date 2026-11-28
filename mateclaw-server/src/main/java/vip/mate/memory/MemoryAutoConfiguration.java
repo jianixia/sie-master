@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 记忆模块自动配置
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Configuration
 @EnableConfigurationProperties(MemoryProperties.class)

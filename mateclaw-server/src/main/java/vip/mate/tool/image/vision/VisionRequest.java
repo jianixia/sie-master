@@ -12,7 +12,7 @@ import lombok.Data;
  * decide whether the image is on-topic and produce a context-aware
  * caption.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Builder

@@ -7,7 +7,7 @@ import vip.mate.team.model.TeamTaskCommentEntity;
 /**
  * Team task comment mapper.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface TeamTaskCommentMapper extends BaseMapper<TeamTaskCommentEntity> {

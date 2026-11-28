@@ -14,7 +14,7 @@ package vip.mate.plugin.mem0;
  * @param maxResults    cap on memories returned per recall
  * @param timeoutMs     HTTP timeout for both recall and sync
  * @param syncQueueCapacity maximum number of turns waiting for asynchronous sync
- * @author MateClaw Team
+ * @author sie-master Team
  */
 record Mem0Config(
         String baseUrl,

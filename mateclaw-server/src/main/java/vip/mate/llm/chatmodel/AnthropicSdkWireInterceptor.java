@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 /** Observes native SDK payloads without changing stream events or exposing internal headers. */
 final class AnthropicSdkWireInterceptor implements Interceptor {
-    static final String CORRELATION_HEADER = "X-MateClaw-Anthropic-Request";
+    static final String CORRELATION_HEADER = "X-sie-master-Anthropic-Request";
     final ConcurrentMap<String, AnthropicThinkingScope> scopes = new ConcurrentHashMap<>();
     private final Map<String, String> headers;
     private final boolean systemArray;

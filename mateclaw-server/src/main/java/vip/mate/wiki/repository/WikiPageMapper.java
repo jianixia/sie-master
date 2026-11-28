@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Wiki page mapper
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface WikiPageMapper extends BaseMapper<WikiPageEntity> {

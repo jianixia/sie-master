@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Memory provider that bridges MateClaw's per-turn lifecycle to a self-hosted
+ * Memory provider that bridges sie-master's per-turn lifecycle to a self-hosted
  * Mem0 service.
  * <p>
  * Behavior matrix:
@@ -40,7 +40,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * <p>Asynchronous sync: a single-thread daemon executor with a bounded queue
  * prevents an unavailable Mem0 service from growing heap usage without limit.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 class Mem0Provider implements PluginMemoryProvider {
 

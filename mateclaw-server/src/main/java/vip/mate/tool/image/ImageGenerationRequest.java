@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Unified image-generation request.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Builder

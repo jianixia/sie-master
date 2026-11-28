@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build the MateClaw backend JAR and place it at resources/app.jar so
+# Build the sie-master backend JAR and place it at resources/app.jar so
 # electron-builder can bundle it into the desktop app.
 #
 
@@ -13,11 +13,11 @@ RESOURCES_DIR="$DESKTOP_DIR/resources"
 UI_DIR="$PROJECT_ROOT/mateclaw-ui"
 
 echo "╔══════════════════════════════════════════════════╗"
-echo "║          MateClaw Desktop - Build Script         ║"
+echo "║          sie-master Desktop - Build Script         ║"
 echo "╚══════════════════════════════════════════════════╝"
 echo ""
 
-echo "📦 Building MateClaw web UI..."
+echo "📦 Building sie-master web UI..."
 
 if [ ! -d "$UI_DIR" ]; then
     echo "❌ Frontend directory not found: $UI_DIR"

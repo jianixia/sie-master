@@ -14,7 +14,7 @@
 
 ## 3.1.0：技能经验治理与执行可靠性
 
-版本：**3.1.0**。发布日期：**2026-11-19**。本次说明覆盖 `v3.0.0` 之后的功能与修复；[3.0.0 执行架构升级](https://claw.mate.vip/docs/zh/releases/3.0.0)保留为历史记录。发行包以 [GitHub Releases](https://github.com/mateaix/mateclaw/releases) 为准。
+版本：**3.1.0**。发布日期：**2026-11-19**。本次说明覆盖 `v3.0.0` 之后的功能与修复；[3.0.0 执行架构升级](https://claw.mate.vip/docs/zh/releases/3.0.0)保留为历史记录。发行包以 [GitHub Releases](https://github.com/mateaix/sie-master/releases) 为准。
 
 3.1.0 让已经学到的技能经验更容易检查和撤回，让聊天、工具和渠道的执行结果更准确地呈现，并提高长上下文、历史媒体与故障恢复的稳定性。
 
@@ -57,7 +57,7 @@
 
 ### DeepSeek Harness、桌面端与部署
 
-DSH 新增可选候选 **`0.2.2-rc.1`**，需要 **Node.js 24.9+（24.x）**。受管理安装的默认版本仍是 **`0.2.0-rc.1`**；升级 MateClaw 不会自动把已有 DSH 配置切换到候选版本。
+DSH 新增可选候选 **`0.2.2-rc.1`**，需要 **Node.js 24.9+（24.x）**。受管理安装的默认版本仍是 **`0.2.0-rc.1`**；升级 sie-master 不会自动把已有 DSH 配置切换到候选版本。
 
 候选升级保留运行时 home、配置与回滚代际，恢复文件观察保护并绑定模型容量配置。本机 macOS arm64 原生模式已通过安装、SDK 握手、真实聊天及 Bash 调用检查；Linux/Windows、持久 V3→V4 历史迁移、多小时耐久与生产回滚不在这些检查的覆盖范围内。macOS Docker 共享目录的 Landlock `EACCES` 限制仍存在，详见 [DSH 接入](./deepseek-harness)。
 

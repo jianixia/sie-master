@@ -11,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
  * review that autonomously creates or improves skills from a finished
  * conversation, without consuming the live turn's context.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @Validated

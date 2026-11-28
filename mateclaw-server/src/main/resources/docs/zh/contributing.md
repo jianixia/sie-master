@@ -2,7 +2,7 @@
 
 **你在这里写的代码会跑在别人的机器上。**
 
-这是唯一一件需要记住的事。MateClaw 是 Apache 2.0、自部署、一个 JAR 包发布的产品。你加的每一行都会被某个你永远不会见到的人下载、解压、执行。**写那种六个月之后你在别人家的日志里凌晨两点看到也会开心的代码。**
+这是唯一一件需要记住的事。sie-master 是 Apache 2.0、自部署、一个 JAR 包发布的产品。你加的每一行都会被某个你永远不会见到的人下载、解压、执行。**写那种六个月之后你在别人家的日志里凌晨两点看到也会开心的代码。**
 
 ---
 
@@ -73,7 +73,7 @@ git push origin feat/your-feature-name
 
 ---
 
-日常贡献的 PR 以 `dev` 为目标；`main` 用于稳定发布。上例中的 `upstream` 应先配置为 `https://github.com/mateaix/mateclaw.git`。
+日常贡献的 PR 以 `dev` 为目标；`main` 用于稳定发布。上例中的 `upstream` 应先配置为 `https://github.com/mateaix/sie-master.git`。
 
 ## 分支命名
 
@@ -180,7 +180,7 @@ public class MyNewTool {
 
 ### 运行时升级后的外部插件
 
-使用当前 `mateclaw-plugin-api` 和 Java 21 重新编译外部插件。如果插件直接调用 Spring AI 的供应商 API，先将这些调用迁移到 Spring AI 2；已移除的供应商 DTO 和可变 setter 不具备二进制兼容性。插件 JAR 不要打包由宿主提供的 MateClaw API、Spring Boot 和 Spring AI 库。兼容桥接会保留旧版 `ChatModel.getDefaultOptions()` 实现提供的默认选项，但不能保证旧供应商 SDK 字节码可用。部署前在升级后的宿主中验证插件加载、工具注册和实际调用。
+使用当前 `mateclaw-plugin-api` 和 Java 21 重新编译外部插件。如果插件直接调用 Spring AI 的供应商 API，先将这些调用迁移到 Spring AI 2；已移除的供应商 DTO 和可变 setter 不具备二进制兼容性。插件 JAR 不要打包由宿主提供的 sie-master API、Spring Boot 和 Spring AI 库。兼容桥接会保留旧版 `ChatModel.getDefaultOptions()` 实现提供的默认选项，但不能保证旧供应商 SDK 字节码可用。部署前在升级后的宿主中验证插件加载、工具注册和实际调用。
 
 MyBatis Plus 使用3.5.18.1的 Spring Boot 4 starter。Spring 集成类已从 `com.baomidou.mybatisplus.extension.spring` 移至 `com.baomidou.mybatisplus.spring`；重新编译直接使用这些类的代码时，需要更新 `MybatisSqlSessionFactoryBean` 等导入。
 
@@ -340,7 +340,7 @@ Before / After。
 
 ## 报告 bug
 
-- MateClaw 版本（或 commit hash）
+- sie-master 版本（或 commit hash）
 - Java 版本和操作系统
 - **精确的**复现步骤
 - 预期 vs 实际行为

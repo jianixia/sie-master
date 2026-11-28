@@ -7,7 +7,7 @@ import vip.mate.team.model.AgentTeamMemberEntity;
 /**
  * Team membership mapper.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface AgentTeamMemberMapper extends BaseMapper<AgentTeamMemberEntity> {

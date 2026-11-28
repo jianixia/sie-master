@@ -35,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *   <li>{@link #startTimer} — generic try-with-resources timer for ad-hoc spans</li>
  * </ul>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

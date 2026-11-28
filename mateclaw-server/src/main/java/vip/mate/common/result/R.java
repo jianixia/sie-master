@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * 统一响应结果封装
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 public class R<T> implements Serializable {

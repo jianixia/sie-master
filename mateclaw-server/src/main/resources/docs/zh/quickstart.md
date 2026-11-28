@@ -1,6 +1,6 @@
 # 快速开始
 
-3.1.0 正式版 · **2026-11-19**：技能经验撤回与恢复预览、精确记忆编辑、聊天状态，以及执行与渠道可靠性改进。发行包请查看 [Releases](https://github.com/mateaix/mateclaw/releases)，升级前阅读[更新与升级说明](./changelog#升级与验证)。
+3.1.0 正式版 · **2026-11-19**：技能经验撤回与恢复预览、精确记忆编辑、聊天状态，以及执行与渠道可靠性改进。发行包请查看 [Releases](https://github.com/mateaix/sie-master/releases)，升级前阅读[更新与升级说明](./changelog#升级与验证)。
 
 
 60 秒到第一条消息。**只有一条路：桌面端。**
@@ -11,11 +11,11 @@ Docker 和源码启动在 [配置说明](./config) 和 [贡献指南](./contribu
 
 ## 1. 下载
 
-从 [GitHub Releases](https://github.com/mateaix/mateclaw/releases) 下载已发布的安装包，支持的平台与文件名以该版本实际附件为准。
+从 [GitHub Releases](https://github.com/mateaix/sie-master/releases) 下载已发布的安装包，支持的平台与文件名以该版本实际附件为准。
 
-- **Windows**——`MateClaw-Setup-x.y.z.exe`
-- **macOS**——`MateClaw-x.y.z.dmg`
-- **Linux**——`MateClaw-x.y.z.AppImage`（以该版本实际产物为准）
+- **Windows**——`sie-master-Setup-x.y.z.exe`
+- **macOS**——`sie-master-x.y.z.dmg`
+- **Linux**——`sie-master-x.y.z.AppImage`（以该版本实际产物为准）
 
 不用装 Java。不用装 Node。不用装 Maven。桌面端已经把 JRE 21 和后端 JAR 打包好了。
 
@@ -71,10 +71,10 @@ Docker 和源码启动在 [配置说明](./config) 和 [贡献指南](./contribu
 第一次跑通本应该很顺。如果没跑通——
 
 - **安装器打不开**——Windows 下右键 → 属性 → 解除锁定；macOS 下去"系统设置 → 隐私与安全性"允许未签名应用。
-- **后端起不来**——看日志文件（macOS：`~/Library/Application Support/MateClaw/logs/mateclaw.log`；Windows：`%APPDATA%\MateClaw\logs\mateclaw.log`）。桌面端后端使用动态端口，端口冲突会在日志里明确报出。
+- **后端起不来**——看日志文件（macOS：`~/Library/Application Support/sie-master/logs/mateclaw.log`；Windows：`%APPDATA%\sie-master\logs\mateclaw.log`）。桌面端后端使用动态端口，端口冲突会在日志里明确报出。
 - **模型调用报错**——API Key 填错了，或者网络不通。回设置里检查，或者换一家试试。
 - **界面白屏**——Ctrl/Cmd + Shift + R 强刷。Electron 的缓存比较顽固。
-- **还是不行**——去 [GitHub Issues](https://github.com/mateaix/mateclaw/issues) 开一个 Issue，把 `app.log` 的尾巴贴上。我们真的会看。
+- **还是不行**——去 [GitHub Issues](https://github.com/mateaix/sie-master/issues) 开一个 Issue，把 `app.log` 的尾巴贴上。我们真的会看。
 
 ---
 

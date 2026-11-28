@@ -22,7 +22,7 @@ import vip.mate.exception.MateClawException;
  * marker ({@code <!-- user-edited: YYYY-MM-DD -->}) so that future Dream runs
  * do not overwrite user modifications.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service

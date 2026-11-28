@@ -9,7 +9,7 @@ import vip.mate.skill.model.SkillEntity;
 /**
  * 技能 Mapper
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface SkillMapper extends BaseMapper<SkillEntity> {

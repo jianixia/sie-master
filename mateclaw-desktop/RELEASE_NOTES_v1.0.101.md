@@ -1,4 +1,4 @@
-# MateClaw v1.0.101
+# sie-master v1.0.101
 
 ## What's New
 
@@ -50,18 +50,18 @@
 
 | Platform | File | Note |
 |----------|------|------|
-| macOS Apple Silicon | `MateClaw_1.0.101_arm64.dmg` | M1 / M2 / M3 / M4 / M5 |
-| macOS Intel | `MateClaw_1.0.101_x64.dmg` | Intel Mac |
-| Windows | `MateClaw_1.0.101_Setup.exe` | Windows 10/11 (x64+arm64) |
-| Windows x64 | `MateClaw_1.0.101_x64_Setup.exe` | Windows 10/11 x64 |
-| Windows ARM64 | `MateClaw_1.0.101_arm64_Setup.exe` | Windows ARM64 |
+| macOS Apple Silicon | `sie-master_1.0.101_arm64.dmg` | M1 / M2 / M3 / M4 / M5 |
+| macOS Intel | `sie-master_1.0.101_x64.dmg` | Intel Mac |
+| Windows | `sie-master_1.0.101_Setup.exe` | Windows 10/11 (x64+arm64) |
+| Windows x64 | `sie-master_1.0.101_x64_Setup.exe` | Windows 10/11 x64 |
+| Windows ARM64 | `sie-master_1.0.101_arm64_Setup.exe` | Windows ARM64 |
 
 > zip / blockmap / yml files are for auto-update support.
 
 ## Links
 
-- GitHub: https://github.com/matevip/mateclaw
+- GitHub: https://github.com/matevip/sie-master
 - Gitee: https://gitee.com/matevip_admin/mateclaw
 - Documentation: https://mateclaw.com
 
-**Full Changelog**: https://github.com/matevip/mateclaw/compare/v1.0.0...v1.0.101
+**Full Changelog**: https://github.com/matevip/sie-master/compare/v1.0.0...v1.0.101

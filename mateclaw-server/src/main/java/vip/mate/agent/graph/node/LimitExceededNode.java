@@ -38,7 +38,7 @@ import java.util.Map;
  * <p>
  * 使用 {@link NodeStreamingChatHelper} 进行流式调用，实时推送 content/thinking 增量。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 public class LimitExceededNode implements NodeAction {

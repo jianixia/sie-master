@@ -1,5 +1,5 @@
 -- RFC-083: workspace-isolate cron jobs
--- (issue: https://github.com/matevip/mateclaw/issues/37).
+-- (issue: https://github.com/matevip/sie-master/issues/37).
 
 ALTER TABLE mate_cron_job ADD COLUMN IF NOT EXISTS workspace_id BIGINT NOT NULL DEFAULT 1;
 

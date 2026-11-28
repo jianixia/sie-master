@@ -5,7 +5,7 @@ description: Configure, verify, upgrade, and recover the managed DeepSeek Harnes
 
 # DeepSeek Harness Integration
 
-DSH is an employee runtime. MateClaw launches the official `dsh --profile sdk` process and translates its JSON-RPC session events into conversation output. Configure the DeepSeek provider in **Settings → Models**, then select **DSH / DeepSeek Harness** when creating a digital employee with a workspace.
+DSH is an employee runtime. sie-master launches the official `dsh --profile sdk` process and translates its JSON-RPC session events into conversation output. Configure the DeepSeek provider in **Settings → Models**, then select **DSH / DeepSeek Harness** when creating a digital employee with a workspace.
 
 ## Requirements and installation
 
@@ -19,7 +19,7 @@ The Docker runtime image pins Node.js 24.22.2 and includes bubblewrap for Linux 
 
 ## SDK configuration
 
-Use the managed executable returned by installation (`bin/dsh` for 0.2.2-rc.1), or an independently verified absolute SDK executable path, profile `sdk`, an existing working directory, and a dedicated home root. Optional patch paths are an ordered JSON array of absolute files. MateClaw assigns a separate `DSH_HOME` for each workspace/employee pair and launches arguments directly, without a shell.
+Use the managed executable returned by installation (`bin/dsh` for 0.2.2-rc.1), or an independently verified absolute SDK executable path, profile `sdk`, an existing working directory, and a dedicated home root. Optional patch paths are an ordered JSON array of absolute files. sie-master assigns a separate `DSH_HOME` for each workspace/employee pair and launches arguments directly, without a shell.
 
 | Managed key | Purpose |
 | --- | --- |
@@ -31,9 +31,9 @@ Use the managed executable returned by installation (`bin/dsh` for 0.2.2-rc.1), 
 
 Legacy `dsh-jsonrpc-agent`/Cordis entrypoint configuration requires migration. Clear `dsh.cordis_config_path` and the old `DSH_CORDIS_CONFIG` environment setting; replace the executable with the SDK CLI. Do not put a shell command or extra arguments in the executable field. `DSH_JSONRPC_AGENT` remains a compatibility environment name for an executable path, not an instruction to use the old binary.
 
-Keep credentials in the provider configuration or dedicated protected runtime settings. MateClaw passes them to the child environment. For the official DeepSeek host, the adapter maps its ordinary API root to the Messages API `/anthropic` route required by these packages. Arbitrary custom endpoints still need a compatible Messages API.
+Keep credentials in the provider configuration or dedicated protected runtime settings. sie-master passes them to the child environment. For the official DeepSeek host, the adapter maps its ordinary API root to the Messages API `/anthropic` route required by these packages. Arbitrary custom endpoints still need a compatible Messages API.
 
-MateClaw sends an explicit model output cap through `initialize.maxTokens`: the configured positive cap, defaulting to 4096, limited to half the known context window. This does not replace DSH's context management.
+sie-master sends an explicit model output cap through `initialize.maxTokens`: the configured positive cap, defaulting to 4096, limited to half the known context window. This does not replace DSH's context management.
 
 ## Upgrade and rollback
 
@@ -45,11 +45,11 @@ Rollback is available for a completed operation while its candidate generation i
 
 Candidate checks start new sessions. They do not prove that every historic DSH session can be reopened or migrated. Actual persisted **V3 → V4 history migration has not been verified**.
 
-DSH uses its profile-managed tools and does not provide MateClaw host approval integration. Member file isolation blocks this runtime. Rollback does not undo tool writes to workspace files or delete MateClaw chat records.
+DSH uses its profile-managed tools and does not provide sie-master host approval integration. Member file isolation blocks this runtime. Rollback does not undo tool writes to workspace files or delete sie-master chat records.
 
 ## Conversations and diagnostics
 
-Each MateClaw turn uses a fresh SDK session ID. MateClaw replays bounded completed user/assistant text history; this is not restoration of DSH tool state. Do not reuse an existing persisted SDK ID as a fresh session. Completion is based on the SDK terminal event, not merely on an enqueue receipt or idle status.
+Each sie-master turn uses a fresh SDK session ID. sie-master replays bounded completed user/assistant text history; this is not restoration of DSH tool state. Do not reuse an existing persisted SDK ID as a fresh session. Completion is based on the SDK terminal event, not merely on an enqueue receipt or idle status.
 
 The admin API is under `/api/v1/admin/dsh`: `GET /status`, `POST /verify`, `/test-connection`, `/test-task`, `/upgrades`, and `GET /upgrades/{id}`. Upgrade requests carry an exact `targetVersion`, the current `expectedRevision`, and an `idempotencyKey`; rollback is `POST /upgrades/{id}/rollback` with revision and idempotency key. Poll the operation record for results. Logs and status must not expose credentials.
 
@@ -68,7 +68,7 @@ A backend restart alone is not orphan-process cleanup. Do not delete a stale lea
 
 The catalog includes exact `0.2.2-rc.1`, alongside all retained older releases. The default remains `0.2.0-rc.1`; adding this candidate does not activate it. Start the backend with Node24 first on its PATH before installing the new candidate. The old releases remain installable on Node22 or Node24 and their generations remain available for rollback.
 
-The managed `bin/dsh` launcher supplies a reviewed patch before administrator patches. It explicitly restores `fs-observation-policy` and sets the selected model's context/output metadata from MateClaw. The native SDK file tools retain read-before-write and stale-file checks; Bash remains subject to its own sandbox, not these file-tool observation checks. Explicit administrator patches can override these defaults. Use the returned launcher path to keep these settings; invoking `node_modules/.bin/dsh` directly bypasses them. Docker images apply the same patch. External installations must configure equivalent policies themselves.
+The managed `bin/dsh` launcher supplies a reviewed patch before administrator patches. It explicitly restores `fs-observation-policy` and sets the selected model's context/output metadata from sie-master. The native SDK file tools retain read-before-write and stale-file checks; Bash remains subject to its own sandbox, not these file-tool observation checks. Explicit administrator patches can override these defaults. Use the returned launcher path to keep these settings; invoking `node_modules/.bin/dsh` directly bypasses them. Docker images apply the same patch. External installations must configure equivalent policies themselves.
 
 Final answer text is delivered after the correlated `turn/end`, before waiting for idle and SDK shutdown, without appending it again after an EOF. This is settled-message delivery, not token streaming: this SDK emits no live text-delta notification. Tool receipts preserve success/error codes and distinguish PTC `ABORTED` from ordinary failures. Committed usage includes separate cache read/write counters. Host question and approval bridging remain unavailable; no new SDK capabilities are advertised.
 
@@ -80,9 +80,9 @@ The catalog now offers exact `0.2.1-rc.2` as an opt-in candidate alongside retai
 
 Candidate checks on macOS arm64 / Node 22.20.0 / npm 11.6.2 cover clean `npm ci`, actual SDK initialize/shutdown, a DeepSeek V4 Flash reply (`SDK_OK`) and a real Bash tool task (`printf DSH_TOOL_OK`). Sanitized reply/tool recordings run through the Java turn adapter regression suite. Subsequent macOS checks also passed actual cancel/crash recovery, interrupted file-checkpoint verification and 20 fresh-process rounds in 501 seconds. They do not establish multi-hour endurance, persisted-history migration, Linux/WSL compatibility or production rollback for this candidate. Run the existing managed upgrade checks before activation; retain previous generations.
 
-The adapter recognizes the candidate's job registration/settlement and working-directory metadata events without treating them as completion. `DSH_AGENTS_HOME` is explicitly scoped to `<employee-generation-home>/agents`, preventing implicit reads from the host user's `~/.agents`; a symlink at that instruction root is rejected. Administrator patch files can override SDK configuration and remain trusted inputs. This is not an OS sandbox, and DSH still has no MateClaw host tool-approval bridge.
+The adapter recognizes the candidate's job registration/settlement and working-directory metadata events without treating them as completion. `DSH_AGENTS_HOME` is explicitly scoped to `<employee-generation-home>/agents`, preventing implicit reads from the host user's `~/.agents`; a symlink at that instruction root is rejected. Administrator patch files can override SDK configuration and remain trusted inputs. This is not an OS sandbox, and DSH still has no sie-master host tool-approval bridge.
 
-Upstream model/search, minimal-profile image/compaction, interactive questions and working-directory APIs are separate integration work. Updating the package does not automatically expose them in MateClaw, merge DSH context management into native prompt budgets, or restore historic tool state. The existing text-history replay and output cap remain.
+Upstream model/search, minimal-profile image/compaction, interactive questions and working-directory APIs are separate integration work. Updating the package does not automatically expose them in sie-master, merge DSH context management into native prompt budgets, or restore historic tool state. The existing text-history replay and output cap remain.
 
 ## Cancellation and workspace checkpoints (2026-10-20)
 

@@ -16,7 +16,7 @@ function mount() {
         pendingId: 'approval', toolName: 'shell', arguments: '{}', reason: '', status: 'pending_approval',
       } } }] : [] },
   })
-  const visible = ref(true), appName = ref('MateClaw')
+  const visible = ref(true), appName = ref('sie-master')
   let controller!: ReturnType<typeof useChatDocumentTitle>
   const Chat = defineComponent({ setup() {
     controller = useChatDocumentTitle({ conversationId, name, generating, phase, serverRunning, messages })
@@ -36,9 +36,9 @@ function mount() {
 describe('chat document title', () => {
   it('shows active chat and server-restored running state without claiming completion on load', async () => {
     const state = mount(); await nextTick()
-    expect(document.title).toBe('报告 · MateClaw')
+    expect(document.title).toBe('报告 · sie-master')
     state.serverRunning.value = true; await nextTick()
-    expect(document.title).toBe('[运行中] 报告 · MateClaw')
+    expect(document.title).toBe('[运行中] 报告 · sie-master')
   })
   it('uses explicit outcomes and clears completion when a new run starts', async () => {
     const state = mount(); state.generating.value = true; await nextTick()
@@ -61,7 +61,7 @@ describe('chat document title', () => {
   })
   it('does not label truncated answers as completed', async () => {
     const state = mount(); state.finish('incomplete'); await nextTick()
-    expect(document.title).toBe('[未完成] 报告 · MateClaw')
+    expect(document.title).toBe('[未完成] 报告 · sie-master')
   })
   it('does not present approval or cancellation as completion', async () => {
     const state = mount(); state.phase.value = 'awaiting_approval'; await nextTick()
@@ -73,29 +73,29 @@ describe('chat document title', () => {
     const state = mount(); state.pendingApproval.value = true; await nextTick()
     expect(document.title).toContain('[等待审批]')
     state.pendingApproval.value = false; await nextTick()
-    expect(document.title).toBe('报告 · MateClaw')
+    expect(document.title).toBe('报告 · sie-master')
   })
   it('ignores old conversation approval messages during switching or failed loading', async () => {
     const state = mount(); state.pendingApproval.value = true; await nextTick()
     state.conversationId.value = 'b'; state.name.value = '会话 B'; await nextTick()
-    expect(document.title).toBe('会话 B · MateClaw')
+    expect(document.title).toBe('会话 B · sie-master')
   })
   it('keeps late events from another chat out of the current title', async () => {
     const state = mount(); state.conversationId.value = 'b'; state.name.value = '新会话'; state.finish('completed', 'a'); await nextTick()
-    expect(document.title).toBe('新会话 · MateClaw')
+    expect(document.title).toBe('新会话 · sie-master')
     state.name.value = '重命名'; state.appName.value = 'Assistant'; await nextTick()
     expect(document.title).toBe('重命名 · Assistant')
   })
   it('restores app title off-chat and resumes on keep-alive activation', async () => {
     const state = mount(); await nextTick(); state.visible.value = false; await nextTick()
-    expect(document.title).toBe('MateClaw')
+    expect(document.title).toBe('sie-master')
     state.finish('completed'); await nextTick()
-    expect(document.title).toBe('MateClaw')
+    expect(document.title).toBe('sie-master')
     state.visible.value = true; await nextTick()
-    expect(document.title).toBe('[已完成] 报告 · MateClaw')
+    expect(document.title).toBe('[已完成] 报告 · sie-master')
   })
   it('falls back for empty names and leaves non-chat titles unmodified', () => {
-    expect(formatChatDocumentTitle({ conversationId: '', name: ' ', status: 'idle' }, 'MateClaw', '新对话', labels)).toBe('新对话 · MateClaw')
-    expect(formatChatDocumentTitle(null, 'MateClaw', '新对话', labels)).toBe('MateClaw')
+    expect(formatChatDocumentTitle({ conversationId: '', name: ' ', status: 'idle' }, 'sie-master', '新对话', labels)).toBe('新对话 · sie-master')
+    expect(formatChatDocumentTitle(null, 'sie-master', '新对话', labels)).toBe('sie-master')
   })
 })

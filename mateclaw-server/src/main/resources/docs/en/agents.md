@@ -1,6 +1,6 @@
 ---
 title: Multi-Agent Engine — ReAct + Plan-and-Execute
-description: MateClaw's multi-agent system runs in two modes — ReAct for real-time reasoning and Plan-and-Execute for complex task decomposition. Agents can delegate to one another for true multi-agent collaboration.
+description: sie-master's multi-agent system runs in two modes — ReAct for real-time reasoning and Plan-and-Execute for complex task decomposition. Agents can delegate to one another for true multi-agent collaboration.
 head:
   - - meta
     - name: keywords
@@ -176,7 +176,7 @@ Three delegation tools, one per cadence:
 
 - **`delegateToAgent`** — synchronous. Hand a sub-task to a specific employee, wait for it to finish, and return only after the child's final result. Optional `inheritParentContext` carries the parent conversation's recent context to the child, so you don't have to re-explain the background.
 - **`delegateParallel`** — fan out. Delegate to several children at once; each runs in its own isolated session and the results are collected together.
-- **`delegateAsync`** — background. Returns a `task_id` immediately while the child runs in the background; fetch the result later with **`taskOutput`**. Background runs have a bounded execution budget (default 3600 seconds, configurable with `mateclaw.delegation.async-timeout-seconds`, or per call with `timeoutSeconds`, max 86400). On timeout MateClaw stops the child session and persists a failed result instead of leaving an orphan run. `taskOutput` has an **attribution gate** — only the **same conversation + the same user** that spawned the task can read its result, preventing cross-conversation / cross-user leakage.
+- **`delegateAsync`** — background. Returns a `task_id` immediately while the child runs in the background; fetch the result later with **`taskOutput`**. Background runs have a bounded execution budget (default 3600 seconds, configurable with `mateclaw.delegation.async-timeout-seconds`, or per call with `timeoutSeconds`, max 86400). On timeout sie-master stops the child session and persists a failed result instead of leaving an orphan run. `taskOutput` has an **attribution gate** — only the **same conversation + the same user** that spawned the task can read its result, preventing cross-conversation / cross-user leakage.
 
 #### Async long tasks: scheduling, polling, and acceptance
 
@@ -300,7 +300,7 @@ Backend endpoint: `POST /api/v1/agents/generate`, request body `{ "requirement":
 
 ## Deep thinking
 
-Not every question deserves deep reasoning, but some do. MateClaw lets you turn on deep thinking per agent, per conversation:
+Not every question deserves deep reasoning, but some do. sie-master lets you turn on deep thinking per agent, per conversation:
 
 - **`thinkingLevel`**: `off` / `low` / `medium` / `high` / `max`
 - Supports Anthropic extended thinking, DashScope qwq reasoning, OpenAI o1 `reasoning_effort=high`
@@ -566,4 +566,4 @@ You'll see node-by-node execution: state transitions, dispatcher routing, iterat
 
 ## Execution and tool boundaries (3.0.0)
 
-AgentScope 2 drives native ReAct and plan-step loops. MateClaw retains actual tool execution through approvals, permissions and audit. Explicit tool opt-out remains effective and employee-draft JSON may follow reasoning blocks.
+AgentScope 2 drives native ReAct and plan-step loops. sie-master retains actual tool execution through approvals, permissions and audit. Explicit tool opt-out remains effective and employee-draft JSON may follow reasoning blocks.

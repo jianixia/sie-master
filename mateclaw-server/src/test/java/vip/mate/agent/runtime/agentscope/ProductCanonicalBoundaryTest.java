@@ -248,7 +248,7 @@ class ProductCanonicalBoundaryTest {
 
                     public String call(String json) {
                         effects.incrementAndGet();
-                        assertEquals("{\"query\":\"MateClaw\"}", json);
+                        assertEquals("{\"query\":\"sie-master\"}", json);
                         return "original-product-result";
                     }
 
@@ -270,7 +270,7 @@ class ProductCanonicalBoundaryTest {
                                 "bridge-original",
                                 "function",
                                 "tool_call",
-                                "{\"toolName\":\"web_search\",\"arguments\":{\"query\":\"MateClaw\"}}"));
+                                "{\"toolName\":\"web_search\",\"arguments\":{\"query\":\"sie-master\"}}"));
         var result = executor.execute(calls, "conversation", "agent", false, "requester", null);
         assertEquals(1, effects.get());
         assertEquals("tool_call", result.responses().getFirst().name());

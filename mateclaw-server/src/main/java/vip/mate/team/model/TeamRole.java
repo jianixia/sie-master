@@ -3,7 +3,7 @@ package vip.mate.team.model;
 /**
  * Team membership role constants.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public final class TeamRole {
 

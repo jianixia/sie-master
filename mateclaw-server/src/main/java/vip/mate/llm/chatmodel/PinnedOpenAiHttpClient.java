@@ -40,7 +40,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** SDK transport retaining Spring AI observations while enforcing compatible gateway policies. */
 final class PinnedOpenAiHttpClient implements HttpClient {
-    static final String STREAM_HEADER = "X-MateClaw-Stream-Cancellation";
+    static final String STREAM_HEADER = "X-sie-master-Stream-Cancellation";
     private final ConcurrentMap<String, StreamCancellation> streams = new ConcurrentHashMap<>();
     private final SpringAiOpenAiHttpClient owner;
     private final OkHttpClient client;

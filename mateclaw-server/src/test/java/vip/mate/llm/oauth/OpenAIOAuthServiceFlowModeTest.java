@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Issue: OAuth callback fails on Linux server deployment because the
  * redirect_uri is hardcoded to http://localhost:1455/auth/callback. When the
  * user's browser hits this URL it tries to reach the user's own machine, not
- * the remote MateClaw server, so the auth code never reaches the server.
+ * the remote sie-master server, so the auth code never reaches the server.
  *
  * <p>Tests focus on the deployment-mode resolution logic (Host header heuristic
  * + config override + paste-URL parser). Network-bound paths (token exchange,

@@ -59,7 +59,7 @@ import java.util.function.Consumer;
  * 所有面向用户的 LLM 节点（ReasoningNode、StepExecutionNode、PlanSummaryNode 等）
  * 统一使用此 helper，而不是各自散落 {@code chatModel.call()}。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 public class NodeStreamingChatHelper {
@@ -2159,7 +2159,7 @@ public class NodeStreamingChatHelper {
         if (lowerError.contains("unsupported parameter") || lowerError.contains("unsupported_parameter")
                 || lowerError.contains("unsupported value") || lowerError.contains("unsupported_value")) {
             if (lowerError.contains("max_tokens") && lowerError.contains("max_completion_tokens")) {
-                return "模型不支持 max_tokens，请改用 max_completion_tokens。请更新 MateClaw，并检查模型及提供商生成参数配置。";
+                return "模型不支持 max_tokens，请改用 max_completion_tokens。请更新 sie-master，并检查模型及提供商生成参数配置。";
             }
             for (String parameter : java.util.List.of("max_completion_tokens", "max_tokens", "temperature", "top_p",
                     "reasoning_effort", "stream_options", "parallel_tool_calls", "tool_choice", "response_format")) {

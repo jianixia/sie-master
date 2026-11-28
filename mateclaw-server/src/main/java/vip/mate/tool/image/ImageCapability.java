@@ -3,7 +3,7 @@ package vip.mate.tool.image;
 /**
  * 图片相关能力枚举（生成方向 + 解析方向）。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public enum ImageCapability {
 

@@ -16,7 +16,7 @@ import java.util.Set;
  *    └──cancel──▶ cancelled
  * </pre>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public final class TeamTaskStatus {
 

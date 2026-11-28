@@ -3,7 +3,7 @@
     <div class="login-center">
       <div class="login-logo">
         <img src="/logo/sie-logo.svg" alt="赛意信息" class="logo-image" />
-        <h1 class="logo-title">SIE-<span class="logo-title-highlight">MASTER</span></h1>
+        <h1 class="logo-title">sie-master</h1>
       </div>
 
       <form class="login-form" @submit.prevent="handleLogin">
@@ -72,9 +72,9 @@
       <div v-if="bindDialog.visible" class="bind-dialog">
         <div class="bind-dialog-content">
           <h3 class="bind-title">首次使用 {{ bindDialog.provider }} 登录</h3>
-          <p class="bind-desc">请绑定你的 SIE-MASTER 账号</p>
-          <input v-model="bindDialog.username" type="text" class="form-input" placeholder="SIE-MASTER 用户名" autocomplete="username" />
-          <input v-model="bindDialog.password" type="password" class="form-input" placeholder="SIE-MASTER 密码" autocomplete="current-password" />
+          <p class="bind-desc">请绑定你的 sie-master 账号</p>
+          <input v-model="bindDialog.username" type="text" class="form-input" placeholder="sie-master 用户名" autocomplete="username" />
+          <input v-model="bindDialog.password" type="password" class="form-input" placeholder="sie-master 密码" autocomplete="current-password" />
           <div v-if="bindDialog.error" class="error-msg">{{ bindDialog.error }}</div>
           <button class="login-btn" :disabled="loading" @click="handleBind">绑定</button>
           <button class="bind-cancel" @click="cancelBind">取消</button>

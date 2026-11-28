@@ -6,6 +6,6 @@ import vip.mate.memory.service.DreamReport;
  * Published when a dream consolidation completes successfully.
  *
  * @param report the structured dream report
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public record DreamCompletedEvent(DreamReport report) {}

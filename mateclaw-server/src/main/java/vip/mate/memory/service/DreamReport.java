@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * Structured dream consolidation result returned by consolidate().
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public record DreamReport(
         Long id,

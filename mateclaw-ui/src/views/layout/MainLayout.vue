@@ -14,7 +14,7 @@
         </div>
         <transition name="fade">
           <div v-if="!effectiveCollapsed" class="logo-text">
-            <span class="logo-name">SIE-<span class="logo-name-highlight">MASTER</span></span>
+            <span class="logo-name">sie-master</span>
             <span class="logo-version">v{{ appVersion }}</span>
           </div>
         </transition>
@@ -196,7 +196,7 @@
             <line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
-        <span class="mobile-topbar-title">SIE-<span class="logo-name-highlight">MASTER</span></span>
+        <span class="mobile-topbar-title">sie-master</span>
       </div>
       <!-- RFC-074 PR-1 fix: include route.path in the key so two different
            keepAlive routes (e.g. /channels and /settings/models) don't collide

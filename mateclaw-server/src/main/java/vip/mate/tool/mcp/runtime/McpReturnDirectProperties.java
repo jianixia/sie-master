@@ -42,7 +42,7 @@ import java.util.Set;
  * side; see {@link McpToolCallbackProvider#getToolCallbacks} for the call
  * site.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Component
 @ConfigurationProperties(prefix = "mateclaw.mcp.return-direct")

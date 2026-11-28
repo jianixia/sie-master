@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 /**
  * Agent 配置实体
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @TableName("mate_agent")

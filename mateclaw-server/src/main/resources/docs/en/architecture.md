@@ -1,8 +1,8 @@
 # Architecture
 
-**How MateClaw is put together, in one page.**
+**How sie-master is put together, in one page.**
 
-If you're using MateClaw, read [Introduction](./intro). If you're building on MateClaw — adding tools, new channels, custom memory providers, new agent graph nodes — read this page.
+If you're using sie-master, read [Introduction](./intro). If you're building on sie-master — adding tools, new channels, custom memory providers, new agent graph nodes — read this page.
 
 ---
 
@@ -10,7 +10,7 @@ If you're using MateClaw, read [Introduction](./intro). If you're building on Ma
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         MateClaw                                 │
+│                         sie-master                                 │
 │                                                                  │
 │  ┌──────────────┐  ┌──────────────┐  ┌─────────────────────┐   │
 │  │  Web Console  │  │  Desktop App  │  │   IM Channels       │   │
@@ -264,7 +264,7 @@ For deeper customization, add a new node in `agent/graph/node/` or a new dispatc
 
 ## Persistence — one schema, two databases
 
-MateClaw uses **MyBatis Plus** (not JPA) for database access. Conventions:
+sie-master uses **MyBatis Plus** (not JPA) for database access. Conventions:
 
 - All tables prefixed `mate_`
 - `snake_case` columns, `camelCase` Java fields, auto-mapped
@@ -295,7 +295,7 @@ MateClaw uses **MyBatis Plus** (not JPA) for database access. Conventions:
 
 ## Streaming — why SSE, not WebFlux
 
-MateClaw uses **Spring MVC**, not Spring WebFlux. WebFlux is explicitly excluded from the dependency graph.
+sie-master uses **Spring MVC**, not Spring WebFlux. WebFlux is explicitly excluded from the dependency graph.
 
 Why: Spring MVC + SSE is sufficient for streaming LLM responses to the frontend. It's simpler to reason about, easier to debug, and doesn't force the whole stack to become reactive.
 

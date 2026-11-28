@@ -21,7 +21,7 @@ import vip.mate.workspace.core.annotation.RequireWorkspaceRole;
  * <p>
  * Workspace administrators manage local servers; global ownership requires system administration.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Tag(name = "MCP Server 管理")
 @RestController

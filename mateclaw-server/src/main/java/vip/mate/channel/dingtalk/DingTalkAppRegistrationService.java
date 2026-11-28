@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 跟 {@code FeishuAppRegistrationService} 同构，但飞书走 SDK 阻塞调用 + 回调，钉钉这边纯 HTTP，
  * 我们自己起 worker 线程做轮询（每 5 秒一次直到终态）。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service
@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class DingTalkAppRegistrationService {
 
     private static final String API_BASE = "https://oapi.dingtalk.com";
-    private static final String SOURCE = "MATECLAW";
+    private static final String SOURCE = "sie-master";
     private static final long POLL_INTERVAL_MS = 5000L;
     private static final long POLL_REQUEST_TIMEOUT_MS = 10_000L;
     private static final long INIT_REQUEST_TIMEOUT_MS = 15_000L;

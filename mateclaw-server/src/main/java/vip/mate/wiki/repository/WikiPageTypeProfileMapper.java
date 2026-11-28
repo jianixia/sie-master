@@ -7,7 +7,7 @@ import vip.mate.wiki.model.WikiPageTypeProfileEntity;
 /**
  * Mapper for {@link WikiPageTypeProfileEntity}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface WikiPageTypeProfileMapper extends BaseMapper<WikiPageTypeProfileEntity> {

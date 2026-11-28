@@ -4,9 +4,9 @@ import lombok.Getter;
 import vip.mate.common.result.ResultCode;
 
 /**
- * MateClaw 业务异常
+ * sie-master 业务异常
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Getter
 public class MateClawException extends RuntimeException {

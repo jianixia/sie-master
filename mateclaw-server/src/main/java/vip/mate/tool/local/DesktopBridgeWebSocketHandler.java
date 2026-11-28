@@ -30,7 +30,7 @@ import java.util.Set;
  * {@link DesktopBridgeHandshakeInterceptor}; an unauthenticated socket never
  * reaches this handler.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

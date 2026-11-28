@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build MateClaw Desktop packages.
+# Build sie-master Desktop packages.
 # This script:
 # 1. Builds backend JAR once
 # 2. Downloads/verifies JREs for selected platforms
@@ -47,7 +47,7 @@ case "$BUILD_TYPE" in
 esac
 
 echo "╔════════════════════════════════════════════════════════╗"
-echo "║       MateClaw Desktop - Multi-Platform Build         ║"
+echo "║       sie-master Desktop - Multi-Platform Build         ║"
 echo "╚════════════════════════════════════════════════════════╝"
 echo ""
 echo "  Build mode: $BUILD_MODE"
@@ -111,12 +111,12 @@ echo "  📁 Output directory: $DESKTOP_DIR/release/"
 echo ""
 echo "  Files:"
 if [[ " ${PLATFORMS[*]} " =~ " mac-" ]]; then
-  ls -lh "$DESKTOP_DIR/release/"MateClaw*.dmg 2>/dev/null || true
-  ls -lh "$DESKTOP_DIR/release/"MateClaw*.zip 2>/dev/null || true
+  ls -lh "$DESKTOP_DIR/release/"sie-master*.dmg 2>/dev/null || true
+  ls -lh "$DESKTOP_DIR/release/"sie-master*.zip 2>/dev/null || true
   ls -lh "$DESKTOP_DIR/release/"latest-mac.yml 2>/dev/null || true
 fi
 if [[ " ${PLATFORMS[*]} " =~ " win-" ]]; then
-  ls -lh "$DESKTOP_DIR/release/"MateClaw*Setup*.exe 2>/dev/null || true
+  ls -lh "$DESKTOP_DIR/release/"sie-master*Setup*.exe 2>/dev/null || true
   ls -lh "$DESKTOP_DIR/release/"latest.yml 2>/dev/null || true
 fi
 echo ""

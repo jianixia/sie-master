@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * 认证服务（JWT）
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service

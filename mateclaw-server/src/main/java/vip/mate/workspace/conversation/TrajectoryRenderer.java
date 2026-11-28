@@ -34,7 +34,7 @@ import java.util.List;
  * &lt;/tool_response&gt;
  * </pre>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 public class TrajectoryRenderer {

@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: MateClaw
+  name: sie-master
   text: The personal AI your IT department can actually sign off on.
-  tagline: Other personal AI agents are built for one person. MateClaw is built for a team — multi-user workspaces, approval-gated sensitive actions, full audit trail, production-grade health monitoring. One self-hosted JAR; you control persisted data and outbound integration boundaries.
+  tagline: Other personal AI agents are built for one person. sie-master is built for a team — multi-user workspaces, approval-gated sensitive actions, full audit trail, production-grade health monitoring. One self-hosted JAR; you control persisted data and outbound integration boundaries.
   image:
     src: /logo.png
-    alt: MateClaw
+    alt: sie-master
   actions:
     - theme: brand
       text: Get Started →
@@ -17,7 +17,7 @@ hero:
       link: /en/intro
     - theme: alt
       text: GitHub
-      link: https://github.com/mateaix/mateclaw
+      link: https://github.com/mateaix/sie-master
     - theme: alt
       text: 3.1.0 Release Notes
       link: /en/releases/3.1.0

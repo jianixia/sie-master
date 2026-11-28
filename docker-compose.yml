@@ -80,7 +80,7 @@ services:
     networks:
       - mateclaw-net
 
-  # MateClaw 后端服务
+  # sie-master 后端服务
   mateclaw-server:
     build:
       context: .

@@ -22,7 +22,7 @@ import java.util.List;
  * 同步模式，直接返回音频流。
  * 复用已有的 OpenAI LLM provider 的 API Key。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

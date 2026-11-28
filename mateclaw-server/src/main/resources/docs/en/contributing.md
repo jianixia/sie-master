@@ -2,7 +2,7 @@
 
 **Code you write here runs on other people's machines.**
 
-That's the only thing to remember. MateClaw is Apache 2.0, self-hosted, and shipped as a single JAR. Every line you add gets downloaded, unpacked, and executed by someone you'll never meet. Write the code you'd be happy to find yourself, six months from now, in someone else's logs at 2 AM.
+That's the only thing to remember. sie-master is Apache 2.0, self-hosted, and shipped as a single JAR. Every line you add gets downloaded, unpacked, and executed by someone you'll never meet. Write the code you'd be happy to find yourself, six months from now, in someone else's logs at 2 AM.
 
 ---
 
@@ -73,7 +73,7 @@ git push origin feat/your-feature-name
 
 ---
 
-Target `dev` for day-to-day contributions; `main` is for stable releases. Configure `upstream` as `https://github.com/mateaix/mateclaw.git` before rebasing.
+Target `dev` for day-to-day contributions; `main` is for stable releases. Configure `upstream` as `https://github.com/mateaix/sie-master.git` before rebasing.
 
 ## Branch naming
 
@@ -181,7 +181,7 @@ public class MyNewTool {
 
 ### External plugins after the runtime upgrade
 
-Rebuild external plugins against the current `mateclaw-plugin-api` and Java 21. Plugins that call Spring AI provider APIs must migrate those calls to Spring AI 2 before rebuilding; removed provider DTOs and mutable setters are not binary compatible. Keep host-provided MateClaw API, Spring Boot and Spring AI libraries out of the plugin JAR. The compatibility bridge preserves defaults from legacy `ChatModel.getDefaultOptions()` implementations, but does not guarantee compatibility for older provider SDK bytecode. Test plugin loading, tool registration and a real invocation against the upgraded host before deployment.
+Rebuild external plugins against the current `mateclaw-plugin-api` and Java 21. Plugins that call Spring AI provider APIs must migrate those calls to Spring AI 2 before rebuilding; removed provider DTOs and mutable setters are not binary compatible. Keep host-provided sie-master API, Spring Boot and Spring AI libraries out of the plugin JAR. The compatibility bridge preserves defaults from legacy `ChatModel.getDefaultOptions()` implementations, but does not guarantee compatibility for older provider SDK bytecode. Test plugin loading, tool registration and a real invocation against the upgraded host before deployment.
 
 MyBatis Plus uses the Spring Boot 4 starter at 3.5.18.1. Its Spring integration classes moved from `com.baomidou.mybatisplus.extension.spring` to `com.baomidou.mybatisplus.spring`; update imports such as `MybatisSqlSessionFactoryBean` when rebuilding code that uses those classes.
 
@@ -343,7 +343,7 @@ Before / After.
 
 When filing a bug:
 
-- MateClaw version (or commit hash)
+- sie-master version (or commit hash)
 - Java version and OS
 - Exact steps to reproduce
 - Expected vs. actual behavior

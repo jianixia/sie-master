@@ -3,7 +3,7 @@ package vip.mate.memory.service;
 /**
  * A candidate that was adopted into MEMORY.md during a dream.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public record PromotedEntry(
         Long recallId,

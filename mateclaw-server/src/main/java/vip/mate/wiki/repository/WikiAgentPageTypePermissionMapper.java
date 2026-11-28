@@ -7,7 +7,7 @@ import vip.mate.wiki.model.WikiAgentPageTypePermissionEntity;
 /**
  * Mapper for {@link WikiAgentPageTypePermissionEntity}.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface WikiAgentPageTypePermissionMapper extends BaseMapper<WikiAgentPageTypePermissionEntity> {

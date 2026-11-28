@@ -17,7 +17,7 @@ import vip.mate.tool.local.DesktopBridgeWebSocketHandler;
  * <p>
  * 注册 Talk Mode WebSocket 端点。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Configuration
 @EnableWebSocket

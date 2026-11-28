@@ -10,7 +10,7 @@ package vip.mate.llm.chatmodel;
  * <p>Supported values: off / low / medium / high / max; {@code null} means
  * "follow the model default".
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public final class ThinkingLevelHolder {
 

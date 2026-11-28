@@ -79,7 +79,7 @@ public class OpenAiCompatibleChatModelBuilder implements ChatModelBuilder {
            .apiKey(authenticated ? options.getApiKey() : "mateclaw-keyless-placeholder")
            .timeout(options.getTimeout()).maxRetries(0);
         /*
-        * fix：https://github.com/mateaix/mateclaw/issues/640
+        * fix：https://github.com/mateaix/sie-master/issues/640
         * Azure unified (/openai/v1) base URLs must not be downgraded by the SDK:
         * with the default AUTO mode openai-java classifies *.openai.azure.com hosts
         * as AZURE_LEGACY (our /v1-stripped baseUrl never ends in /openai/v1), rewrites
@@ -235,7 +235,7 @@ public class OpenAiCompatibleChatModelBuilder implements ChatModelBuilder {
 
     private MultiValueMap<String, String> buildOpenAiHeaders(Map<String, Object> kwargs) {
         LinkedMultiValueMap<String, String> headers = new LinkedMultiValueMap<>();
-        headers.add("User-Agent", "MateClaw/1.0");
+        headers.add("User-Agent", "sie-master/1.0");
         // Compatible gateways may close idle sockets; keep the configured connection policy.
         headers.add("Connection", "close");
         Object headerObject = kwargs.get("headers");
@@ -275,7 +275,7 @@ public class OpenAiCompatibleChatModelBuilder implements ChatModelBuilder {
     }
 
     /**
-     * fix：https://github.com/mateaix/mateclaw/issues/640
+     * fix：https://github.com/mateaix/sie-master/issues/640
      * Whether the operator configured an Azure OpenAI resource through the unified
      * {@code /openai/v1} surface (per Microsoft's "switching endpoints" guidance).
      * On that surface no {@code api-version} query parameter may be sent, and the

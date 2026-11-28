@@ -44,7 +44,7 @@ import java.util.function.Supplier;
  * bodies accept both string and numeric forms, keeping Snowflake ids intact
  * across the JS frontend.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Tag(name = "Agent 团队管理")
 @RestController

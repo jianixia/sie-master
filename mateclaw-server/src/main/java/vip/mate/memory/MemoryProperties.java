@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * 记忆自动更新配置
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Data
 @ConfigurationProperties(prefix = "mate.memory")

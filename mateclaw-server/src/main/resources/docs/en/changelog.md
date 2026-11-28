@@ -14,7 +14,7 @@ These development-branch additions do not change the published 3.1.0 scope or de
 
 ## 3.1.0: skill lesson governance and execution reliability
 
-Version: **3.1.0**. Release date: **2026-11-19**. These notes cover features and fixes after `v3.0.0`; the [3.0.0 execution architecture upgrade](https://claw.mate.vip/docs/en/releases/3.0.0) remains a historical record. Published packages are listed on [GitHub Releases](https://github.com/mateaix/mateclaw/releases).
+Version: **3.1.0**. Release date: **2026-11-19**. These notes cover features and fixes after `v3.0.0`; the [3.0.0 execution architecture upgrade](https://claw.mate.vip/docs/en/releases/3.0.0) remains a historical record. Published packages are listed on [GitHub Releases](https://github.com/mateaix/sie-master/releases).
 
 3.1.0 makes learned skill lessons easier to inspect and withdraw, presents chat, tool and channel outcomes more accurately, and improves long-context, historical-media and failure recovery.
 
@@ -57,7 +57,7 @@ Reflection and routine mining remain disabled by default and require explicit wo
 
 ### DeepSeek Harness, desktop and deployment
 
-DSH adds the optional **`0.2.2-rc.1`** candidate, requiring **Node.js 24.9+ (24.x)**. The managed-install default remains **`0.2.0-rc.1`**. Updating MateClaw does not automatically switch an existing DSH configuration to the candidate.
+DSH adds the optional **`0.2.2-rc.1`** candidate, requiring **Node.js 24.9+ (24.x)**. The managed-install default remains **`0.2.0-rc.1`**. Updating sie-master does not automatically switch an existing DSH configuration to the candidate.
 
 Candidate upgrades retain runtime homes, configuration and rollback generations, restore file observation guards, and bind configured model capacities. Installation, SDK handshake, real chat and Bash checks passed in native mode on macOS arm64. These checks do not cover Linux/Windows, persisted V3→V4 history migration, multi-hour endurance or production rollback. The macOS Docker shared-directory Landlock `EACCES` limitation remains; see [DSH integration](./deepseek-harness).
 

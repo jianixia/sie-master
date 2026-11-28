@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  *       kept as-is.</li>
  * </ul>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Service
 public class WikiMetadataValidator {

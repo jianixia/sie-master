@@ -30,7 +30,7 @@ import java.nio.file.Path;
  *   <li>路径边界由 {@code WorkspacePathGuard} 处理</li>
  * </ul>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

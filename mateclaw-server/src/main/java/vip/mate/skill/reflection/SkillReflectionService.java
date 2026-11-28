@@ -53,7 +53,7 @@ import java.util.regex.Pattern;
  * workspace export as the in-band agent path — this service only decides
  * <em>what</em> to write, never <em>how</em>.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service

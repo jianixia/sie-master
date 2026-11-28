@@ -11,7 +11,7 @@ import vip.mate.auth.service.JwtSecretValidator;
 /**
  * Startup security validator — rejects insecure JWT configuration and warns about other risks.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

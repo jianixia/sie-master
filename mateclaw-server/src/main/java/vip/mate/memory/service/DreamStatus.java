@@ -3,7 +3,7 @@ package vip.mate.memory.service;
 /**
  * Dream consolidation result status.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public enum DreamStatus {
     SUCCESS,

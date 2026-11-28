@@ -46,7 +46,7 @@ import java.util.regex.Pattern;
  * the agent graph builder) — a {@link TeamTasksDelegatedEvent} triggers the
  * immediate sweep instead.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

@@ -7,8 +7,8 @@ public final class JwtSecretValidator {
 
     private static final int MINIMUM_KEY_LENGTH_BYTES = 32;
     private static final Set<String> BUILT_IN_SECRETS = Set.of(
-            "MateClaw-JWT-Secret-Key-2024-Please-Change-In-Production",
-            "MateClaw-Secret-Key-2024-Very-Long-String"
+            "sie-master-JWT-Secret-Key-2024-Please-Change-In-Production",
+            "sie-master-Secret-Key-2024-Very-Long-String"
     );
 
     private JwtSecretValidator() {

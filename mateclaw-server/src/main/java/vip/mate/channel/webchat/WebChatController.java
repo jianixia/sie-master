@@ -59,11 +59,11 @@ import vip.mate.agent.context.ChatOrigin;
  * WebChat 嵌入式对话接口
  * <p>
  * 独立于 ChatController，使用 API Key 认证（不依赖 JWT）。
- * 供外部网站通过 JS SDK 嵌入 MateClaw 对话能力。
+ * 供外部网站通过 JS SDK 嵌入 sie-master 对话能力。
  * <p>
  * 认证方式：请求头 X-MC-Key 携带 API Key
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Tag(name = "WebChat 嵌入式对话")
 @Slf4j
@@ -1101,7 +1101,7 @@ public class WebChatController {
      * Approval sweep (ISSUE #413 P1-A4): deny any pending approvals on this
      * conversation so they do not hang for 30 minutes until the GC timeout.
      * The visitor username derived from visitorId is the actor -- it resolves
-     * the "no MateClaw username" blocker noted in the old javadoc.
+     * the "no sie-master username" blocker noted in the old javadoc.
      * Each denied approval broadcasts a { tool_approval_resolved} SSE
      * event so the SDK clears its banner immediately.
      */

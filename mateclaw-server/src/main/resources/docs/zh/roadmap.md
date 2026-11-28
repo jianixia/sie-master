@@ -1,6 +1,6 @@
 # 路线图
 
-3.1.0 正式版 · **2026-11-19**：技能经验撤回与恢复预览、精确记忆编辑、聊天状态，以及执行与渠道可靠性改进。发行包请查看 [Releases](https://github.com/mateaix/mateclaw/releases)，升级前阅读[更新与升级说明](./changelog#升级与验证)。
+3.1.0 正式版 · **2026-11-19**：技能经验撤回与恢复预览、精确记忆编辑、聊天状态，以及执行与渠道可靠性改进。发行包请查看 [Releases](https://github.com/mateaix/sie-master/releases)，升级前阅读[更新与升级说明](./changelog#升级与验证)。
 
 
 > "人们不知道自己想要什么，直到你把它摆在他们面前。"
@@ -15,7 +15,7 @@
 
 不是一个聊天玩具。不是一个技术 demo。而是一个**数字分身**——它知道你的工作方式，连接你的所有工具，替你思考、替你执行、替你记住。
 
-MateClaw 就是这个东西。
+sie-master 就是这个东西。
 
 ---
 
@@ -76,7 +76,7 @@ MateClaw 就是这个东西。
 - **持久化目标（Goal）**：你说一次目标，员工锁住它、每轮自检、自己续命，直到完成或耗尽预算
 - **子员工委派树**：递归委派最深 3 层，同步 / 并行扇出 / 异步三种委派工具；「数字员工构建器」一句话拉起一支团队
 - **渐进式工具/技能披露**：核心层始终可见，扩展层按需 `enable_tool` / `load_skill`——工具再多，上下文不爆
-- **工作空间 RBAC**：Owner / Admin / Member / Viewer 四级角色 + 能力门禁，MateClaw 第一次能给团队用
+- **工作空间 RBAC**：Owner / Admin / Member / Viewer 四级角色 + 能力门禁，sie-master 第一次能给团队用
 - **飞书一等公民**：互动卡片、审批卡片、流式卡片、语音转写、文件音视频收发、渠道原生工具
 - 原生 Gemini、xAI / Grok、按会话选模型、结构化上下文压缩、限流自动故障转移
 
@@ -122,7 +122,7 @@ MateClaw 就是这个东西。
 
 ### v1.8 —— 它干完一整件活 ✅ 已发布（2026-07-12）
 
-员工**转向对外、把一整件活干完**——从一句话简报到可发布成品——全用 MateClaw 自身的原子能力。
+员工**转向对外、把一整件活干完**——从一句话简报到可发布成品——全用 sie-master 自身的原子能力。
 
 - **内容工作室** —— 第一个招牌*场景*：预置员工跑通 选题 → 搜集 → 成文 → 配图 → 去 AI 化 → 排版 → 交付。**微信公众号（公众号）** 图文文章（内联样式 HTML → 草稿箱）与 **小红书** 以图为主图文笔记（≥3 张竖版 3:4 卡片 + 在线预览）首批一等公民
 - **可度量的去 AI 化** —— 启发式 AI 痕迹评分驱动 检测 → 改写 → 复检 闭环，硬上限 3 轮
@@ -166,7 +166,7 @@ MateClaw 就是这个东西。
 - **员工 Runtime Contract**：provider registry、session factory、能力声明与统一事件流，让 native / 外部 runtime 共用会话、工作空间、工具治理和 UI 投影
 - **DeepSeek Harness Runtime**：认证 JSON-RPC 子进程桥、思考/文本/工具/生命周期事件、宿主工具策略、受管理安装配置与环境隔离
 - **持久目标执行**：有界 segment + 数据库调度队列 + supervisor + lease / attempt / 输入排队，服务重启后恢复未完成目标
-- **A2A 互联**：MateClaw 同时成为 A2A server 和 client，支持 Agent Card、流式任务、查询/取消以及受限出站调用
+- **A2A 互联**：sie-master 同时成为 A2A server 和 client，支持 Agent Card、流式任务、查询/取消以及受限出站调用
 - **运行时可靠性与边界**：Team 交付完成门、checkpoint 恢复、长回答、审批输入、生成文件和管理视图的工作空间隔离全面加固
 - 可选 OfficeCLI 文档引擎、ACP prompt timeout 与插件工具发现补齐扩展运行时的日常能力
 
@@ -186,7 +186,7 @@ MateClaw 就是这个东西。
 
 ### v3.0 — 原生执行架构 ✅ 已发布（2026-10-26）
 
-Java 21、Spring Boot 4、Spring AI 2 与 AgentScope 原生循环构成执行底座；MateClaw 继续管理审批、权限、Goal、SSE 和持久化。[3.0.0 说明](./releases/3.0.0)
+Java 21、Spring Boot 4、Spring AI 2 与 AgentScope 原生循环构成执行底座；sie-master 继续管理审批、权限、Goal、SSE 和持久化。[3.0.0 说明](./releases/3.0.0)
 
 ### v3.1 — 可审阅的经验与更可靠的执行 · 已发布（2026-11-19）
 
@@ -254,7 +254,7 @@ Java 21、Spring Boot 4、Spring AI 2 与 AgentScope 原生循环构成执行底
 | **多租户** | 过早的多租户是架构癌症。工作空间隔离已覆盖单组织多团队 | 当有明确的 SaaS 商业化路径时 |
 | **SSO / LDAP / SAML** | 企业集成是个无底洞 | 当付费企业客户明确要求时 |
 | **30+ 节点的可视化工作流编辑器** | 7 种 step mode 已覆盖 90% 实际场景，剩下的复杂度推给自然语言生成 | 真有用户场景需要 30+ 节点时（很少） |
-| **移动端原生 App** | 8 个 IM 渠道 + 桌面端（现已支持连远程）+ Web 已经覆盖。你在手机上用钉钉 / 飞书 / Telegram 就在用 MateClaw | 当 Web / IM 渠道有不可替代的移动专属能力时 |
+| **移动端原生 App** | 8 个 IM 渠道 + 桌面端（现已支持连远程）+ Web 已经覆盖。你在手机上用钉钉 / 飞书 / Telegram 就在用 sie-master | 当 Web / IM 渠道有不可替代的移动专属能力时 |
 | **替代 ReAct / Plan-Execute** | 工作流、团队、循环和这两条引擎**是协作关系**，不是替代——单 agent 多轮推理仍在那两条引擎里 | 永远不替代 |
 | **无预算的全自主 Agent** | Agent Loop 永远带预算、熔断和审批门禁。"跑到没钱为止"不是自主，是失控 | 永远不做 |
 
@@ -285,7 +285,7 @@ Java 21、Spring Boot 4、Spring AI 2 与 AgentScope 原生循环构成执行底
 
 ## One More Thing
 
-我们做 MateClaw，不是为了追赶 ChatGPT、不是为了做下一个 Dify、不是为了融资 PPT 上多一个 buzzword。
+我们做 sie-master，不是为了追赶 ChatGPT、不是为了做下一个 Dify、不是为了融资 PPT 上多一个 buzzword。
 
 我们做它，是因为我们相信一件事：
 

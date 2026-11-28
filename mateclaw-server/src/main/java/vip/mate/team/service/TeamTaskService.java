@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  * count), so concurrent agents cannot double-claim or double-complete a task —
  * the database is the arbiter, no in-process locking involved.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service

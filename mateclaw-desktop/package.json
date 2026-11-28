@@ -1,8 +1,8 @@
 {
   "name": "mateclaw-desktop",
   "version": "3.2.0-SNAPSHOT",
-  "description": "MateClaw Desktop - AI Assistant powered by Spring AI 2 + AgentScope 2",
-  "author": "MateClaw Team",
+  "description": "sie-master Desktop - AI Assistant powered by Spring AI 2 + AgentScope 2",
+  "author": "sie-master Team",
   "license": "Apache-2.0",
   "main": "dist-electron/main/index.js",
   "scripts": {

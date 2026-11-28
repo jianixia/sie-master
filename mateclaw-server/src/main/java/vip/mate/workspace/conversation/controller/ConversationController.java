@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * 会话管理接口
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Tag(name = "会话管理")
 @RestController

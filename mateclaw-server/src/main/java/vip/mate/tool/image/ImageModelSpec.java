@@ -23,7 +23,7 @@ import java.util.Set;
  *       fields they reject.</li>
  * </ul>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Builder
 public record ImageModelSpec(

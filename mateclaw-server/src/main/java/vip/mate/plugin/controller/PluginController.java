@@ -15,7 +15,7 @@ import java.util.Map;
 /**
  * Plugin management REST API.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Tag(name = "Plugin Management")
 @RestController

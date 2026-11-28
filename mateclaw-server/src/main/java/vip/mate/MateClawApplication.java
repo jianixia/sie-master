@@ -18,10 +18,10 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 
 /**
- * MateClaw - Personal AI Assistant
+ * sie-master - Personal AI Assistant
  * Application-owned agent runtime with Spring AI model boundaries
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @SpringBootApplication
@@ -135,7 +135,7 @@ public class MateClawApplication {
     public void onReady() {
         log.info("");
         log.info("╔══════════════════════════════════════════════════════════════════════╗");
-        log.info("║  MateClaw is READY  ✓                                              ║");
+        log.info("║  sie-master is READY  ✓                                              ║");
         log.info("║  Web UI →  http://localhost:18088                                  ║");
         log.info("║  Swagger → http://localhost:18088/swagger-ui.html                  ║");
         log.info("╚══════════════════════════════════════════════════════════════════════╝");

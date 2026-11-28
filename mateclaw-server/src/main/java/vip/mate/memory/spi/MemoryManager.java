@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
  * <p>
  * Failures in one provider never block others (fault isolation).
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

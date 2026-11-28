@@ -1,6 +1,6 @@
 ---
 title: 多智能体引擎 — ReAct + Plan-and-Execute 双模式
-description: MateClaw 的多智能体系统支持 ReAct 推理循环和 Plan-and-Execute 任务拆解两种模式。Agent 之间可以互相委派，实现真正的多智能体协作。
+description: sie-master 的多智能体系统支持 ReAct 推理循环和 Plan-and-Execute 任务拆解两种模式。Agent 之间可以互相委派，实现真正的多智能体协作。
 head:
   - - meta
     - name: keywords
@@ -176,7 +176,7 @@ head:
 
 - **`delegateToAgent`** —— 同步委派。把一个子任务交给指定员工，等它跑完、拿到最终结果再返回。可选 `inheritParentContext`：把父会话最近的上下文一起带给子员工，省去重复交代背景。
 - **`delegateParallel`** —— 扇出委派。同时派给多个子员工，各自在隔离会话里跑，结果统一收集回来。
-- **`delegateAsync`** —— 后台委派。立刻返回一个 `task_id`，子员工在后台跑；之后用 **`taskOutput`** 取结果。后台任务默认有 3600 秒执行预算，可通过 `mateclaw.delegation.async-timeout-seconds` 配置，或在单次调用中用 `timeoutSeconds` 调整（最大 86400 秒）；超时后 MateClaw 会停止子会话并持久化失败结果，避免遗留孤儿任务。`taskOutput` 带**归属闸门**——只有最初发起委派的**同一个会话 + 同一个用户**才能读到结果，防止跨会话/跨用户泄露。
+- **`delegateAsync`** —— 后台委派。立刻返回一个 `task_id`，子员工在后台跑；之后用 **`taskOutput`** 取结果。后台任务默认有 3600 秒执行预算，可通过 `mateclaw.delegation.async-timeout-seconds` 配置，或在单次调用中用 `timeoutSeconds` 调整（最大 86400 秒）；超时后 sie-master 会停止子会话并持久化失败结果，避免遗留孤儿任务。`taskOutput` 带**归属闸门**——只有最初发起委派的**同一个会话 + 同一个用户**才能读到结果，防止跨会话/跨用户泄露。
 
 #### 异步长任务：调度、轮询与验收
 
@@ -300,7 +300,7 @@ REST：`GET /api/v1/plans?limit=N`（跨员工最近 N 条）、`GET /api/v1/pla
 
 ## 深度思考
 
-不是所有问题都值得深度推理，但有些问题需要。MateClaw 支持按 Agent、按对话打开深度思考模式：
+不是所有问题都值得深度推理，但有些问题需要。sie-master 支持按 Agent、按对话打开深度思考模式：
 
 - **`thinkingLevel`**：`off` / `low` / `medium` / `high` / `max`
 - 支持 Anthropic extended thinking、DashScope qwq 推理、OpenAI o1 `reasoning_effort=high`
@@ -566,4 +566,4 @@ logging:
 
 ## 执行与工具边界（3.0.0）
 
-AgentScope 2 驱动原生 ReAct 和计划单步内部循环；工具实际执行仍交给 MateClaw 的审批、权限和审计链。显式关闭工具的配置保持有效，员工草稿 JSON 可位于推理块之后。
+AgentScope 2 驱动原生 ReAct 和计划单步内部循环；工具实际执行仍交给 sie-master 的审批、权限和审计链。显式关闭工具的配置保持有效，员工草稿 JSON 可位于推理块之后。

@@ -1,5 +1,5 @@
 /**
- * MateClaw WebChat — Embeddable Chat Widget
+ * sie-master WebChat — Embeddable Chat Widget
  *
  * Usage:
  *   <script src="https://your-server/mateclaw-webchat.umd.js"></script>
@@ -9,13 +9,13 @@
  */
 
 export interface WebChatConfig {
-  /** API Key (from MateClaw channel config) */
+  /** API Key (from sie-master channel config) */
   apiKey: string
-  /** MateClaw server URL (e.g., https://your-server.com) */
+  /** sie-master server URL (e.g., https://your-server.com) */
   server: string
   /** Widget position */
   position?: 'bottom-right' | 'bottom-left'
-  /** Primary color (CSS color). Defaults to MateClaw UI token. */
+  /** Primary color (CSS color). Defaults to sie-master UI token. */
   primaryColor?: string
   /** Widget title */
   title?: string
@@ -31,7 +31,7 @@ interface Message {
 const DEFAULT_CONFIG: Partial<WebChatConfig> = {
   position: 'bottom-right',
   primaryColor: 'var(--mc-primary, #D97757)',
-  title: 'MateClaw',
+  title: 'sie-master',
   placeholder: 'Type a message...',
 }
 

@@ -7,7 +7,7 @@ import vip.mate.auth.model.UserEntity;
 /**
  * 用户 Mapper
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Mapper
 public interface UserMapper extends BaseMapper<UserEntity> {

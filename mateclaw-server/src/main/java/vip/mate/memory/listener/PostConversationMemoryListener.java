@@ -16,7 +16,7 @@ import vip.mate.memory.service.MemorySummarizationService;
  * <p>
  * 异步执行，不阻塞用户响应。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Component

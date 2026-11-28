@@ -71,7 +71,7 @@ final class OpenAiRequestRewriter {
             ArrayNode tools = request.path("tools").isArray() ? (ArrayNode) request.get("tools") : request.putArray("tools");
             tools.addObject().put("type", "builtin_function").putObject("function").put("name", "$web_search");
         }
-        // fix：https://github.com/mateaix/mateclaw/issues/640
+        // fix：https://github.com/mateaix/sie-master/issues/640
         // OpenAI/Azure reject tool_choice and parallel_tool_calls on a request that
         // carries no tools (400 "'tool_choice' is only allowed when 'tools' are
         // specified"). Lenient gateways silently ignore the orphan fields, which is

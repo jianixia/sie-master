@@ -4,7 +4,7 @@
     <section class="hero">
       <img src="/logo/sie-logo.svg" alt="赛意信息" class="hero-logo" />
       <div class="hero-copy">
-        <h1 class="hero-title">SIE-<span class="hero-accent">MASTER</span></h1>
+        <h1 class="hero-title">sie-master</h1>
         <div class="hero-version">v{{ appVersion }}</div>
         <p class="hero-desc">{{ t('settings.about.heroDesc') }}</p>
       </div>

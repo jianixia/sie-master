@@ -40,7 +40,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * fresh lead turn in the originating conversation; the lead's synthesized
  * reply is persisted there and pushed over SSE.
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 @Slf4j
 @Service

@@ -5,7 +5,7 @@ description: 配置、验证、升级和恢复受管理的 DeepSeek Harness SDK 
 
 # DeepSeek Harness 集成
 
-DSH 是数字员工运行时。MateClaw 启动官方 `dsh --profile sdk` 进程，把 JSON-RPC 会话事件投影到聊天界面。先在 **设置 → 模型** 配置 DeepSeek 提供方，再为有工作空间的数字员工选择 **DSH / DeepSeek Harness**。
+DSH 是数字员工运行时。sie-master 启动官方 `dsh --profile sdk` 进程，把 JSON-RPC 会话事件投影到聊天界面。先在 **设置 → 模型** 配置 DeepSeek 提供方，再为有工作空间的数字员工选择 **DSH / DeepSeek Harness**。
 
 ## 环境与安装
 
@@ -19,7 +19,7 @@ Docker 运行镜像锁定 Node.js 24.22.2，并包含 Linux 沙箱执行所需�
 
 ## SDK 配置
 
-可执行文件必须是 `node_modules/.bin/dsh` 的绝对路径，profile 必须为 `sdk`，工作目录必须存在，并设置专用 home 根目录。可选 patch 列表是按顺序传入的绝对文件路径 JSON 数组。MateClaw 按工作空间/员工分配独立 `DSH_HOME`，直接传递参数，不经过 shell。
+可执行文件必须是 `node_modules/.bin/dsh` 的绝对路径，profile 必须为 `sdk`，工作目录必须存在，并设置专用 home 根目录。可选 patch 列表是按顺序传入的绝对文件路径 JSON 数组。sie-master 按工作空间/员工分配独立 `DSH_HOME`，直接传递参数，不经过 shell。
 
 | 配置键 | 用途 |
 | --- | --- |
@@ -31,9 +31,9 @@ Docker 运行镜像锁定 Node.js 24.22.2，并包含 Linux 沙箱执行所需�
 
 旧 `dsh-jsonrpc-agent`/Cordis 入口配置必须迁移。清空 `dsh.cordis_config_path`，移除旧 `DSH_CORDIS_CONFIG` 环境变量，改用 SDK CLI。可执行文件字段不能包含 shell 命令或附加参数。`DSH_JSONRPC_AGENT` 仍作为兼容环境变量名接受可执行文件路径，并不表示继续使用旧二进制。
 
-凭证保存在模型提供方或受保护的运行时配置中，由 MateClaw 注入子进程环境。对于 DeepSeek 官方域名，适配器将普通 API 根地址映射到这些包要求的 Messages API `/anthropic` 路径；其他自定义地址仍须提供兼容的 Messages API。
+凭证保存在模型提供方或受保护的运行时配置中，由 sie-master 注入子进程环境。对于 DeepSeek 官方域名，适配器将普通 API 根地址映射到这些包要求的 Messages API `/anthropic` 路径；其他自定义地址仍须提供兼容的 Messages API。
 
-MateClaw 通过 `initialize.maxTokens` 显式设置输出上限：使用模型配置的正数值，缺省为 4096，并限制为已知上下文窗口的一半。这不替代 DSH 自身的上下文管理。
+sie-master 通过 `initialize.maxTokens` 显式设置输出上限：使用模型配置的正数值，缺省为 4096，并限制为已知上下文窗口的一半。这不替代 DSH 自身的上下文管理。
 
 ## 升级与回滚
 
@@ -45,11 +45,11 @@ home 复制拒绝符号链接与特殊文件，不会跟随链接。包含这些
 
 候选检查创建新会话，不能证明每个历史 DSH 会话均可重新打开或迁移。**真实持久化 V3 → V4 历史迁移尚未验证。**
 
-DSH 使用 profile 管理的工具，不接入 MateClaw 宿主审批；启用成员文件隔离时禁止运行此运行时。回滚不会撤销工具对工作目录文件的写入，也不会删除 MateClaw 聊天记录。
+DSH 使用 profile 管理的工具，不接入 sie-master 宿主审批；启用成员文件隔离时禁止运行此运行时。回滚不会撤销工具对工作目录文件的写入，也不会删除 sie-master 聊天记录。
 
 ## 会话与诊断
 
-每个 MateClaw 回合使用新的 SDK 会话 ID，并回放有界的已完成用户/助手文本历史；这不是恢复 DSH 工具状态。不要用已存在的持久化 SDK ID 创建新会话。是否完成由 SDK 终止事件决定，不能只依赖入队回执或 idle 状态。
+每个 sie-master 回合使用新的 SDK 会话 ID，并回放有界的已完成用户/助手文本历史；这不是恢复 DSH 工具状态。不要用已存在的持久化 SDK ID 创建新会话。是否完成由 SDK 终止事件决定，不能只依赖入队回执或 idle 状态。
 
 管理 API 前缀为 `/api/v1/admin/dsh`：`GET /status`、`POST /verify`、`/test-connection`、`/test-task`、`/upgrades`，以及 `GET /upgrades/{id}`。升级请求包含精确 `targetVersion`、当前 `expectedRevision`、`idempotencyKey`；回滚接口为 `POST /upgrades/{id}/rollback`，携带版本修订号与幂等键。通过操作记录查询进度。日志及状态不得输出凭证。
 
@@ -68,7 +68,7 @@ DSH 使用 profile 管理的工具，不接入 MateClaw 宿主审批；启用成
 
 目录新增精确的 `0.2.2-rc.1`，保留全部已审查旧版本。默认仍为 `0.2.0-rc.1`，新增候选不自动激活。安装前确保后端进程 PATH 优先使用 Node24。旧版本仍可在 Node22 / Node24 下安装，旧 generation 保留用于回滚。
 
-受管理安装返回 `bin/dsh` 启动器，在管理员 patch 之前加载内置 patch，显式恢复 `fs-observation-policy`，并使用 MateClaw 的模型上下文与输出容量。原生 SDK 文件工具保留先读后写和外部修改检查；Bash 使用自己的沙箱，不受文件工具观察策略覆盖。管理员显式 patch 仍可覆盖这些默认值。直接调用 `node_modules/.bin/dsh` 会跳过这些设置，应使用安装返回的启动器路径；Docker 镜像使用相同 patch。外部安装需自行配置等效策略。
+受管理安装返回 `bin/dsh` 启动器，在管理员 patch 之前加载内置 patch，显式恢复 `fs-observation-policy`，并使用 sie-master 的模型上下文与输出容量。原生 SDK 文件工具保留先读后写和外部修改检查；Bash 使用自己的沙箱，不受文件工具观察策略覆盖。管理员显式 patch 仍可覆盖这些默认值。直接调用 `node_modules/.bin/dsh` 会跳过这些设置，应使用安装返回的启动器路径；Docker 镜像使用相同 patch。外部安装需自行配置等效策略。
 
 最终回答在关联的 `turn/end` 后发送，不再等待 idle 和 SDK 退出，之后发生 EOF 也不会重复追加。SDK 未提供实时文本增量通知，因此这属于结算消息提前交付，不是逐 token 流式输出。工具回执保留成功状态与错误码，区分 PTC 的 `ABORTED` 与普通失败；结算用量独立提供缓存读写计数。宿主问答、审批桥接仍未开放，不声明新增 SDK capabilities。
 
@@ -80,9 +80,9 @@ DSH 使用 profile 管理的工具，不接入 MateClaw 宿主审批；启用成
 
 macOS arm64 / Node 22.20.0 / npm 11.6.2 上的候选检查覆盖干净 `npm ci`、真实 SDK initialize/shutdown、DeepSeek V4 Flash 短回答（`SDK_OK`）和一次真实 Bash 工具任务（`printf DSH_TOOL_OK`）。去敏的回答/工具记录已进入 Java 回合适配器回归。后续 macOS 验证还通过了真实取消/异常退出恢复、中断后文件检查点核验，以及 20 轮独立进程测试（501 秒）。这不代表此候选已完成多小时持续执行、持久历史迁移、Linux/WSL 或生产回滚验收。激活前仍需执行已有受管理升级检查，并保留旧 generation。
 
-适配器识别候选的任务注册/结算和工作目录元数据事件，不将其视为完成。显式设置 `DSH_AGENTS_HOME=<员工 generation home>/agents`，避免隐式读取宿主用户的 `~/.agents`；指令根目录为符号链接时拒绝启动。管理员 patch 文件仍可覆盖 SDK 配置，属于受信任输入。这不是 OS 沙箱，DSH 仍未接入 MateClaw 宿主工具审批桥。
+适配器识别候选的任务注册/结算和工作目录元数据事件，不将其视为完成。显式设置 `DSH_AGENTS_HOME=<员工 generation home>/agents`，避免隐式读取宿主用户的 `~/.agents`；指令根目录为符号链接时拒绝启动。管理员 patch 文件仍可覆盖 SDK 配置，属于受信任输入。这不是 OS 沙箱，DSH 仍未接入 sie-master 宿主工具审批桥。
 
-上游新增模型/搜索、极简 profile 的图片与压缩、交互提问及工作目录 API，需要分别适配；更新 npm 包不会自动在 MateClaw 中开放它们，也不会将 DSH 上下文管理合并到 Native 提示词预算，或恢复历史工具状态。现有文本历史回放和输出上限继续保留。
+上游新增模型/搜索、极简 profile 的图片与压缩、交互提问及工作目录 API，需要分别适配；更新 npm 包不会自动在 sie-master 中开放它们，也不会将 DSH 上下文管理合并到 Native 提示词预算，或恢复历史工具状态。现有文本历史回放和输出上限继续保留。
 
 ## 取消与工作目录检查点（2026-10-20）
 

@@ -24,7 +24,7 @@ import java.util.Set;
  *       in the same response.</li>
  * </ul>
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 final class DashScopeImageModels {
 

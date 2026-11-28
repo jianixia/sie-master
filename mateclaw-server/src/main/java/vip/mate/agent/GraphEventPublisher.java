@@ -14,7 +14,7 @@ import java.util.LinkedHashMap;
  * 节点内部收集 List&lt;GraphEvent&gt;，最终写入 PENDING_EVENTS。
  * StateGraph*Agent 从 RunStep 中读取这些事件。
  *
- * @author MateClaw Team
+ * @author sie-master Team
  */
 public final class GraphEventPublisher {
 
