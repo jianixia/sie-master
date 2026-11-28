@@ -104,7 +104,7 @@ const editorOptions = {
 // the backend WorkflowSchemaValidator enforces; modes are an enum so
 // typos like "sequencial" surface as a marker before compile.
 const WORKFLOW_SCHEMA = {
-  $id: 'mateclaw://workflow.schema.json',
+  $id: 'sie-master://workflow.schema.json',
   $schema: 'http://json-schema.org/draft-07/schema#',
   title: 'sie-master Workflow',
   type: 'object',
@@ -169,7 +169,7 @@ function onEditorMount(editor: monaco.editor.IStandaloneCodeEditor) {
       allowComments: false,
       schemas: [
         {
-          uri: 'mateclaw://workflow.schema.json',
+          uri: 'sie-master://workflow.schema.json',
           fileMatch: [props.filePath],
           schema: WORKFLOW_SCHEMA,
         },

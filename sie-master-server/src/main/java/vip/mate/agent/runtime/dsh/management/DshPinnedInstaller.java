@@ -61,7 +61,7 @@ public class DshPinnedInstaller {
         if (!release.integrity().equals(trusted.path("packages").path("node_modules/@deepseek-ai/dsh").path("integrity").asText())) {
             throw new IllegalStateException("dsh.catalog_integrity_mismatch");
         }
-        mapper.writeValue(prefix.resolve("package.json").toFile(), Map.of("name", "mateclaw-dsh-runtime",
+        mapper.writeValue(prefix.resolve("package.json").toFile(), Map.of("name", "sie-master-dsh-runtime",
                 "version", "1.0.0", "private", true, "dependencies", Map.of("@deepseek-ai/dsh", version),
                 "allowScripts", installScripts(trusted.path("packages"))));
         execute(List.of("npm", "ci", "--prefix", prefix.toString(), "--registry=https://registry.npmjs.org",

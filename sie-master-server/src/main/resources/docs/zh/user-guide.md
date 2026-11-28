@@ -190,7 +190,7 @@ Wiki 不是全文搜索。它是**语义检索**——问「我们关于认证�
 
 | 症状 | 最可能的原因 |
 |------|------------|
-| 后端起不来 | 18088 端口被占。看 `<用户数据目录>/logs/mateclaw.log`（macOS: `~/Library/Application Support/sie-master/logs/mateclaw.log`） |
+| 后端起不来 | 18088 端口被占。看 `<用户数据目录>/logs/sie-master.log`（macOS: `~/Library/Application Support/sie-master/logs/sie-master.log`） |
 | 模型调用报错 | API Key 错了，或者网络不通。回设置里检查 |
 | 界面白屏 | Ctrl+Shift+R 强刷 |
 | Ollama 报 "does not support tools" | 换一个支持 function calling 的模型（qwen3、llama3.1:8b+） |

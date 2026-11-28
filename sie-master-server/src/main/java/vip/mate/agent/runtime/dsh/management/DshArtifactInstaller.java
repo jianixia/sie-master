@@ -32,7 +32,7 @@ public class DshArtifactInstaller {
             ObjectMapper objectMapper,
             @Value("${mateclaw.agent.runtime.dsh.manifest-url:}") String manifestUrl,
             @Value("${mateclaw.agent.runtime.dsh.github-release-url:https://api.github.com/repos/deepseek-ai/deepseek-harness/releases/latest}") String githubReleaseUrl,
-            @Value("${mateclaw.agent.runtime.dsh.install-root:${user.home}/.mateclaw/runtimes/deepseek-harness}") String installRoot) {
+            @Value("${mateclaw.agent.runtime.dsh.install-root:${user.home}/.sie-master/runtimes/deepseek-harness}") String installRoot) {
         this.objectMapper = objectMapper;
         this.httpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
         this.manifestUri = manifestUrl == null || manifestUrl.isBlank() ? null : URI.create(manifestUrl.trim());

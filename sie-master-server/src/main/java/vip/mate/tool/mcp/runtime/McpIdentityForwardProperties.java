@@ -44,7 +44,7 @@ import java.util.Set;
  *         - my-internal-api          # MCP server name (mate_mcp_server) or numeric id
  *       token:
  *         enabled: true              # off =&gt; plaintext username (back-compat)
- *         issuer: mateclaw
+ *         issuer: sie-master
  *         ttl-seconds: 60
  *         key-id: mateclaw-mcp-1
  *         private-key-pem: ${MCP_IDFWD_PRIVATE_KEY_PEM:}   # PKCS#8 PEM, RS256
@@ -126,7 +126,7 @@ public class McpIdentityForwardProperties {
     /** Signed-token (JWT) settings for the token trust model. */
     public static class Token {
         private boolean enabled = false;
-        private String issuer = "mateclaw";
+        private String issuer = "sie-master";
         private long ttlSeconds = 60;
         private String keyId = "mateclaw-mcp-1";
         /** PKCS#8 PEM of the RS256 private key. Required when {@link #enabled}. */

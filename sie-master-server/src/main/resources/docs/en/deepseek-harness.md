@@ -57,7 +57,7 @@ The admin API is under `/api/v1/admin/dsh`: `GET /status`, `POST /verify`, `/tes
 
 `dsh.orphaned_runtime_requires_recovery` means a lease belongs to a JVM that is no longer alive. Admission deliberately remains blocked: its DSH process or tool descendants may still be writing the runtime home.
 
-1. Stop DSH traffic and identify the lease under the managed install root's `leases/` directory (default root: `~/.mateclaw/runtimes/deepseek-harness`).
+1. Stop DSH traffic and identify the lease under the managed install root's `leases/` directory (default root: `~/.sie-master/runtimes/deepseek-harness`).
 2. Verify the recorded JVM owner is gone, identify and stop its orphaned DSH processes **and tool descendants**, and confirm no process is writing the affected home.
 3. Back up the affected state, then remove only the confirmed stale lease. Do not remove live leases or blindly delete the leases directory.
 4. Inspect the durable upgrade operation and active generation, then retry verification before admitting work.
@@ -102,8 +102,8 @@ Build a dedicated image from the bundled trusted lock (from the repository root)
 docker build -f sie-master-server/src/main/resources/dsh/container/Dockerfile \
   --build-arg DSH_VERSION=0.2.2-rc.1 \
   --build-arg DSH_LOCK_SHA256=ee63227735abbbbceb9c2f5442bdbdc286b8fdd9d82b15396f3e6f749ffbffe5 \
-  -t mateclaw-dsh-local:0.2.2-rc.1 sie-master-server/src/main/resources/dsh
-docker image inspect --format '{{.Id}}' mateclaw-dsh-local:0.2.2-rc.1
+  -t sie-master-dsh-local:0.2.2-rc.1 sie-master-server/src/main/resources/dsh
+docker image inspect --format '{{.Id}}' sie-master-dsh-local:0.2.2-rc.1
 ```
 
 The Dockerfile pins Node 24.22.2 by digest. Review the base, lock, native platform packages and resulting image before use. Configure the returned full `sha256:…` **image ID**, not a tag, then restart the backend:
@@ -120,7 +120,7 @@ Requirements: a trusted local Docker daemon reachable through a Unix socket, a m
 
 **Platform limitation:** on the tested macOS arm64 Docker Desktop setup, SDK model calls work, but its native Landlock runner denies reads from the host shared workspace (`EACCES`). Do not use this mode for workspace tasks on that setup. No sandbox disablement or automatic escalation is applied. Linux native bind mounts and other Desktop file-sharing backends require their own read/write/tool acceptance checks; they are not certified by a successful handshake. Process cleanup probes use container `/tmp`, separately from host-workspace compatibility.
 
-JVM termination and daemon unavailability remain explicit recovery boundaries. Containers carry `vip.mateclaw.dsh.owner=<random UUID>` and `vip.mateclaw.dsh.jvm=<creator PID>` labels. After confirming the recorded JVM has died, inspect and remove only its identified containers on the original daemon; then perform the stale-lease recovery above. A daemon outage cannot confirm cleanup. Do not remove leases or replay uncertain tool effects merely to admit work. Existing member-isolation rejection, application permissions, Goal rules, bounded text replay and output budgets remain unchanged. Docker process supervision does not add a host approval bridge or certify a complete security sandbox.
+JVM termination and daemon unavailability remain explicit recovery boundaries. Containers carry `vip.sie-master.dsh.owner=<random UUID>` and `vip.sie-master.dsh.jvm=<creator PID>` labels. After confirming the recorded JVM has died, inspect and remove only its identified containers on the original daemon; then perform the stale-lease recovery above. A daemon outage cannot confirm cleanup. Do not remove leases or replay uncertain tool effects merely to admit work. Existing member-isolation rejection, application permissions, Goal rules, bounded text replay and output budgets remain unchanged. Docker process supervision does not add a host approval bridge or certify a complete security sandbox.
 
 ### Native shared-workspace investigation (2026-10-21)
 

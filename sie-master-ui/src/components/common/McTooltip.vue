@@ -30,7 +30,7 @@ const mergedPopperClass = computed(
     :show-after="80"
     :offset="8"
     v-bind="$attrs"
-    effect="mateclaw"
+    effect="sie-master"
     :show-arrow="false"
     :popper-class="mergedPopperClass"
   >
@@ -43,7 +43,7 @@ const mergedPopperClass = computed(
 
 <!-- Not scoped: el-tooltip teleports its popper to <body>, so the popper
      is unreachable by scoped styles. The `mc-tooltip` popper class keeps
-     these rules namespaced. The `mateclaw` effect carries no Element Plus
+     these rules namespaced. The `sie-master` effect carries no Element Plus
      theme of its own, so the wrapper fully owns the surface. -->
 <style>
 .el-popper.mc-tooltip {

@@ -4,7 +4,7 @@
  * Usage:
  *   <script src="https://your-server/sie-master-webchat.umd.js"></script>
  *   <script>
- *     MateClawWebChat.init({ apiKey: 'your-key', server: 'https://your-server' })
+ *     SieMasterWebChat.init({ apiKey: 'your-key', server: 'https://your-server' })
  *   </script>
  */
 
@@ -365,5 +365,5 @@ async function sendMessage(text: string) {
 
 // Auto-export for UMD
 if (typeof window !== 'undefined') {
-  ;(window as any).MateClawWebChat = { init }
+  ;(window as any).SieMasterWebChat = { init }
 }

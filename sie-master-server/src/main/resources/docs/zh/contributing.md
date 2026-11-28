@@ -12,7 +12,7 @@
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/mateclaw.git
-cd mateclaw
+cd sie-master
 ```
 
 ### 2. 启动后端

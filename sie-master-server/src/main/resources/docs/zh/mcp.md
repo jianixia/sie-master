@@ -455,7 +455,7 @@ mateclaw:
         - my-internal-api
       token:
         enabled: true
-        issuer: mateclaw
+        issuer: sie-master
         ttl-seconds: 60                 # 短时，几十秒
         key-id: mateclaw-mcp-1
         private-key-pem: ${MCP_IDFWD_PRIVATE_KEY_PEM:}   # PKCS#8 PEM（RS256 私钥）
@@ -491,7 +491,7 @@ REST 后端验签（伪代码）：
 ```python
 import jwt  # PyJWT
 claims = jwt.decode(token, public_key_pem, algorithms=["RS256"],
-                    issuer="mateclaw", audience="https://api.internal")
+                    issuer="sie-master", audience="https://api.internal")
 user = claims["sub"]            # 验签通过才相信
 # → 按 user 做 per-user 授权；验签失败/过期 → 401
 ```

@@ -189,7 +189,7 @@ mateclaw:
 mateclaw:
   skill:
     workspace:
-      root: ${user.home}/.mateclaw/skills
+      root: ${user.home}/.sie-master/skills
       auto-init: true
       delete-policy: archive
       bundled-skills-path: skills
@@ -301,7 +301,7 @@ The opt-in defaults to `false`, including Desktop. It is not an unattended upgra
 ### Switching to MySQL
 
 ```sql
-CREATE DATABASE mateclaw CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE `sie-master` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash

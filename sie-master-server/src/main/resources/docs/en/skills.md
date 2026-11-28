@@ -218,7 +218,7 @@ The database is the source of truth, the filesystem is a materialized cache. Tha
 ### Filesystem: skill workspace
 
 ```
-~/.mateclaw/skills/
+~/.sie-master/skills/
 ├── translate/
 │   ├── SKILL.md               # Skill definition
 │   ├── references/            # Reference materials
@@ -260,7 +260,7 @@ Third-party packagers package weirdly — some put `setup.sh` at the zip root, s
 mateclaw:
   skill:
     workspace:
-      root: ${user.home}/.mateclaw/skills
+      root: ${user.home}/.sie-master/skills
       auto-init: true
       delete-policy: archive                 # `archive` or `ignore`
       bundled-skills-path: skills
@@ -524,7 +524,7 @@ Then when the agent runs setup.sh or scripts/tencent_meeting.py:
   → mcporter / Python script calls the Tencent API → meeting ID returned
 ```
 
-No `~/.zshrc` edit, no mateclaw restart needed.
+No `~/.zshrc` edit, no sie-master restart needed.
 
 ---
 

@@ -21,7 +21,7 @@ public record DshRuntimeConfiguration(
     public DshRuntimeConfiguration(String executablePath, String cordisConfigPath, String workingDirectory,
                                    String baseUrl, String modelName, String apiKey) {
         this(executablePath, cordisConfigPath, workingDirectory, baseUrl, modelName, apiKey,
-                "sdk", List.of(), Path.of(System.getProperty("user.home"), ".mateclaw", "runtimes", "deepseek-harness", "homes").toString());
+                "sdk", List.of(), Path.of(System.getProperty("user.home"), ".sie-master", "runtimes", "deepseek-harness", "homes").toString());
     }
 
     public DshRuntimeConfiguration {
@@ -30,7 +30,7 @@ public record DshRuntimeConfiguration(
         profile = profile == null || profile.isBlank() ? "sdk" : profile;
         patchPaths = patchPaths == null ? List.of() : List.copyOf(patchPaths);
         homeRoot = homeRoot == null || homeRoot.isBlank()
-                ? Path.of(System.getProperty("user.home"), ".mateclaw", "runtimes", "deepseek-harness", "homes").toString() : homeRoot;
+                ? Path.of(System.getProperty("user.home"), ".sie-master", "runtimes", "deepseek-harness", "homes").toString() : homeRoot;
     }
 
     public boolean migrationRequired() {

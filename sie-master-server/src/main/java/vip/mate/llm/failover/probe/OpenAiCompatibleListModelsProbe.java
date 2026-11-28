@@ -96,6 +96,14 @@ public class OpenAiCompatibleListModelsProbe implements ProviderProbeStrategy {
             int status = e.getStatusCode().value();
             // 401/403 = real auth failure → HARD remove
             if (status == 401 || status == 403) {
+                String body = e.getResponseBodyAsString();
+                // Ark inference keys cannot call the models catalog. The gateway
+                // answers 401 even when the same key works on chat completions.
+                if (body != null && body.contains("Required authenticated query context is missing")) {
+                    log.info("[Probe] {} {} rejected model listing; treating as fail-open (in-pool)",
+                            provider.getProviderId(), modelsPath);
+                    return ProbeResult.ok(latency);
+                }
                 log.debug("[Probe] {} {} auth failed: {}", provider.getProviderId(), modelsPath, status);
                 return ProbeResult.fail(latency, "auth failed (" + status + ")");
             }

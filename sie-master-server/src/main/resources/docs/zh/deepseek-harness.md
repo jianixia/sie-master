@@ -57,7 +57,7 @@ DSH 使用 profile 管理的工具，不接入 sie-master 宿主审批；启用�
 
 `dsh.orphaned_runtime_requires_recovery` 表示某个租约所属 JVM 已退出。系统继续拒绝准入，因为遗留 DSH 进程或工具子孙进程仍可能写入 home。
 
-1. 停止 DSH 流量，定位受管理安装根目录下 `leases/` 中的租约；默认根目录为 `~/.mateclaw/runtimes/deepseek-harness`。
+1. 停止 DSH 流量，定位受管理安装根目录下 `leases/` 中的租约；默认根目录为 `~/.sie-master/runtimes/deepseek-harness`。
 2. 确认记录的 JVM 已退出，识别并停止其孤儿 DSH 进程及所有工具子孙进程，确认受影响 home 已无写入进程。
 3. 备份状态后，仅删除已确认过期的租约。不要删除活动租约或直接清空租约目录。
 4. 检查持久化升级操作与活动代次，重新验证后再恢复任务。
@@ -102,8 +102,8 @@ macOS arm64 / Node 22.20.0 / npm 11.6.2 上的候选检查覆盖干净 `npm ci`�
 docker build -f sie-master-server/src/main/resources/dsh/container/Dockerfile \
   --build-arg DSH_VERSION=0.2.2-rc.1 \
   --build-arg DSH_LOCK_SHA256=ee63227735abbbbceb9c2f5442bdbdc286b8fdd9d82b15396f3e6f749ffbffe5 \
-  -t mateclaw-dsh-local:0.2.2-rc.1 sie-master-server/src/main/resources/dsh
-docker image inspect --format '{{.Id}}' mateclaw-dsh-local:0.2.2-rc.1
+  -t sie-master-dsh-local:0.2.2-rc.1 sie-master-server/src/main/resources/dsh
+docker image inspect --format '{{.Id}}' sie-master-dsh-local:0.2.2-rc.1
 ```
 
 Dockerfile 通过摘要固定 Node 24.22.2。先审查基础镜像、锁文件、平台原生依赖及构建产物，再配置返回的完整 `sha256:…` **镜像 ID**，不能填写可变标签。重启后端使配置生效：
@@ -120,7 +120,7 @@ export MATECLAW_DSH_DOCKER_IMAGES_JSON='{"0.2.2-rc.1":"sha256:<image inspect 返
 
 **平台限制：** 当前实测 macOS arm64 Docker Desktop 环境可执行 SDK 模型调用，但 SDK 原生 Landlock 拒绝读取宿主机共享工作区，报 `EACCES`。该环境暂不能用于工作区任务；不会关闭沙箱或自动提权绕过。Linux 原生 bind mount 和其他 Desktop 文件共享后端仍需独立完成读写、工具验收，握手成功不能替代验收。进程清理测试使用容器 `/tmp`，与宿主机工作区兼容性分开验证。
 
-JVM 整体退出、daemon 不可用仍是明确的恢复边界。容器带有 `vip.mateclaw.dsh.owner=<随机 UUID>` 和 `vip.mateclaw.dsh.jvm=<创建 JVM PID>` 标签。确认记录的 JVM 已退出后，在原 daemon 上核对并删除其对应容器，再执行上文的失效租约恢复流程。daemon 不可用时不能确认清理；不得仅为恢复接入删除租约或重放结果未知的工具操作。成员隔离拒绝规则、应用权限、Goal、受限文本历史及输出预算保持不变。进程监督不会新增宿主机工具审批桥，也不代表完整安全沙箱认证。
+JVM 整体退出、daemon 不可用仍是明确的恢复边界。容器带有 `vip.sie-master.dsh.owner=<随机 UUID>` 和 `vip.sie-master.dsh.jvm=<创建 JVM PID>` 标签。确认记录的 JVM 已退出后，在原 daemon 上核对并删除其对应容器，再执行上文的失效租约恢复流程。daemon 不可用时不能确认清理；不得仅为恢复接入删除租约或重放结果未知的工具操作。成员隔离拒绝规则、应用权限、Goal、受限文本历史及输出预算保持不变。进程监督不会新增宿主机工具审批桥，也不代表完整安全沙箱认证。
 
 ### 原生共享工作区排查（2026-10-21）
 

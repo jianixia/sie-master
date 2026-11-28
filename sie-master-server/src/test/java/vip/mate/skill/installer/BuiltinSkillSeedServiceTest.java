@@ -76,7 +76,7 @@ class BuiltinSkillSeedServiceTest {
         existing.setSkillType("builtin");
         existing.setBuiltin(true);
         existing.setSkillContent("OLD CONTENT");
-        existing.setConfigJson("{\"upstream\":\"mateclaw\",\"entryFile\":\"SKILL.md\"}");
+        existing.setConfigJson("{\"upstream\":\"sie-master\",\"entryFile\":\"SKILL.md\"}");
 
         String md = """
                 ---
@@ -113,7 +113,7 @@ class BuiltinSkillSeedServiceTest {
         existing.setTags("cron");
         existing.setAuthor("sie-master");
         // The configJson the service produces for this frontmatter (no tools, no platforms)
-        existing.setConfigJson("{\"upstream\":\"mateclaw\",\"entryFile\":\"SKILL.md\"}");
+        existing.setConfigJson("{\"upstream\":\"sie-master\",\"entryFile\":\"SKILL.md\"}");
         String md = """
                 ---
                 name: cron
@@ -201,7 +201,7 @@ class BuiltinSkillSeedServiceTest {
         existing.setTags("heavy_skill");
         existing.setAuthor("sie-master");
         existing.setEnabled(true); // user activated it
-        existing.setConfigJson("{\"upstream\":\"mateclaw\",\"entryFile\":\"SKILL.md\"}");
+        existing.setConfigJson("{\"upstream\":\"sie-master\",\"entryFile\":\"SKILL.md\"}");
         String md = """
                 ---
                 name: heavy_skill

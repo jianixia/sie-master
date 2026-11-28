@@ -1,11 +1,11 @@
 {
-  "name": "mateclaw-dsh-runtime",
+  "name": "sie-master-dsh-runtime",
   "version": "1.0.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
-      "name": "mateclaw-dsh-runtime",
+      "name": "sie-master-dsh-runtime",
       "version": "1.0.0",
       "dependencies": {
         "@deepseek-ai/dsh": "0.2.2-rc.1"

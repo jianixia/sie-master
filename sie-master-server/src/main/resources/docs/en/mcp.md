@@ -478,7 +478,7 @@ mateclaw:
         - my-internal-api
       token:
         enabled: true
-        issuer: mateclaw
+        issuer: sie-master
         ttl-seconds: 60                 # short, tens of seconds
         key-id: mateclaw-mcp-1
         private-key-pem: ${MCP_IDFWD_PRIVATE_KEY_PEM:}   # PKCS#8 PEM (RS256 private key)
@@ -520,7 +520,7 @@ REST backend verifies (pseudocode):
 ```python
 import jwt  # PyJWT
 claims = jwt.decode(token, public_key_pem, algorithms=["RS256"],
-                    issuer="mateclaw", audience="https://api.internal")
+                    issuer="sie-master", audience="https://api.internal")
 user = claims["sub"]            # trusted only after signature verification
 # → per-user authorization; invalid/expired → 401
 ```

@@ -28,7 +28,7 @@
 - [ ] **Step 1: 从 dev 建分支**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 git fetch upstream dev 2>/dev/null || git fetch origin dev
 git checkout -b feat/plugin-search-provider $(git rev-parse --verify upstream/dev 2>/dev/null || git rev-parse origin/dev)
 ```
@@ -185,7 +185,7 @@ public interface PluginSearchProvider {
 - [ ] **Step 5: 编译 plugin-api 并安装到本地仓库**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 mvn -q -pl sie-master-plugin-api install -DskipTests
 ```
 
@@ -344,7 +344,7 @@ class SearchProviderRegistryPluginTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test -Dtest=SearchProviderRegistryPluginTest
 ```
 
@@ -430,7 +430,7 @@ import java.util.concurrent.ConcurrentHashMap;
 - [ ] **Step 4: 跑测试确认通过**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test -Dtest=SearchProviderRegistryPluginTest
 ```
 
@@ -439,7 +439,7 @@ mvn test -Dtest=SearchProviderRegistryPluginTest
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 git add sie-master-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java \
         sie-master-server/src/test/java/vip/mate/tool/search/SearchProviderRegistryPluginTest.java
 git commit -m "feat(search): make SearchProviderRegistry accept runtime plugin providers (#477)"
@@ -582,7 +582,7 @@ class PluginSearchBridgeTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test -Dtest=PluginSearchBridgeTest
 ```
 
@@ -683,7 +683,7 @@ public class PluginSearchBridge implements SearchProvider {
 - [ ] **Step 4: 跑测试确认通过**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test -Dtest=PluginSearchBridgeTest
 ```
 
@@ -692,7 +692,7 @@ mvn test -Dtest=PluginSearchBridgeTest
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 git add sie-master-server/src/main/java/vip/mate/plugin/bridge/PluginSearchBridge.java \
         sie-master-server/src/test/java/vip/mate/plugin/bridge/PluginSearchBridgeTest.java
 git commit -m "feat(plugin): bridge PluginSearchProvider to the core SearchProvider chain (#477)"
@@ -823,7 +823,7 @@ class PluginContextImplSearchTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test -Dtest=PluginContextImplSearchTest
 ```
 
@@ -939,7 +939,7 @@ import vip.mate.tool.search.SearchProviderRegistry;
 - [ ] **Step 8: 全链编译 + 跑测试确认通过**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 mvn -q -pl sie-master-plugin-api install -DskipTests
 cd sie-master-server
 mvn test -Dtest='PluginContextImplSearchTest,SearchProviderRegistryPluginTest,PluginSearchBridgeTest'
@@ -950,7 +950,7 @@ mvn test -Dtest='PluginContextImplSearchTest,SearchProviderRegistryPluginTest,Pl
 - [ ] **Step 9: Commit**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 git add sie-master-plugin-api/src/main/java/vip/mate/plugin/api/PluginContext.java \
         sie-master-server/src/main/java/vip/mate/plugin/ \
         sie-master-server/src/test/java/vip/mate/plugin/PluginContextImplSearchTest.java
@@ -988,7 +988,7 @@ git commit -m "feat(plugin): registerSearchProvider lifecycle — register, disa
 
     <parent>
         <groupId>vip.mate</groupId>
-        <artifactId>mateclaw</artifactId>
+        <artifactId>sie-master</artifactId>
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
@@ -1192,7 +1192,7 @@ public class SimpleSearchPlugin implements MateClawPlugin {
 - [ ] **Step 5: 全量构建（reactor 三模块 + 新 sample）**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 mvn -q -pl sie-master-plugin-search-sample -am package -DskipTests
 ls sie-master-plugin-search-sample/target/*.jar
 ```
@@ -1213,7 +1213,7 @@ git commit -m "feat(plugin): add search provider sample plugin module (#477)"
 - [ ] **Step 1: server 全量测试回归**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn test
 ```
 
@@ -1222,9 +1222,9 @@ mvn test
 - [ ] **Step 2: 手工端到端（jar 落盘加载）**
 
 ```bash
-mkdir -p ~/.mateclaw/plugins
-cp /Users/connor/workspace/ai-lab/mateclaw/sie-master-plugin-search-sample/target/sie-master-plugin-search-sample-*.jar ~/.mateclaw/plugins/
-cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
+mkdir -p ~/.sie-master/plugins
+cp /Users/connor/workspace/ai-lab/sie-master/sie-master-plugin-search-sample/target/sie-master-plugin-search-sample-*.jar ~/.sie-master/plugins/
+cd /Users/connor/workspace/ai-lab/sie-master/sie-master-server
 mvn spring-boot:run
 ```
 
@@ -1238,7 +1238,7 @@ mvn spring-boot:run
 验证完清理：
 
 ```bash
-rm ~/.mateclaw/plugins/sie-master-plugin-search-sample-*.jar
+rm ~/.sie-master/plugins/sie-master-plugin-search-sample-*.jar
 ```
 
 - [ ] **Step 3: 若有问题修复后补 commit；全部通过则进入 Task 8**
@@ -1250,7 +1250,7 @@ rm ~/.mateclaw/plugins/sie-master-plugin-search-sample-*.jar
 - [ ] **Step 1: 推到 origin（ncw1992120/mateclaw）**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw
+cd /Users/connor/workspace/ai-lab/sie-master
 git push -u origin feat/plugin-search-provider
 ```
 

@@ -39,7 +39,7 @@ This page covers **requirements, steps, verification, and common gotchas**. For 
 
 `docker/searxng/Dockerfile` derives from upstream `searxng/searxng:latest` and **bakes our own `settings.yml` into `/etc/searxng/settings.yml`**. This isn't polish — it's mandatory:
 
-- **Upstream ships with only `html` output enabled**, while mateclaw calls `GET /search?q=...&format=json`. The default image responds to JSON requests with an HTML error page, `SearXNGSearchProvider` fails to parse it, returns empty results, and the UI shows "search temporarily unavailable".
+- **Upstream ships with only `html` output enabled**, while sie-master calls `GET /search?q=...&format=json`. The default image responds to JSON requests with an HTML error page, `SearXNGSearchProvider` fails to parse it, returns empty results, and the UI shows "search temporarily unavailable".
 - **Upstream enables the anti-bot Limiter plugin by default**, which rejects server-side calls (no JS, no cookies) with HTTP 429.
 
 Our `docker/searxng/settings.yml` changes three things:
@@ -84,7 +84,7 @@ docker compose logs -f sie-master-server | grep "搜索 provider"
 
 ### Using an external SearXNG instance
 
-If you're already running SearXNG elsewhere, point mateclaw at it via `.env`:
+If you're already running SearXNG elsewhere, point sie-master at it via `.env`:
 
 ```properties
 SEARXNG_BASE_URL=https://your-searxng.example.com
@@ -169,7 +169,7 @@ curl -s http://localhost:18080/api/v1/system/browser-health | jq .
 
 ```sh
 git clone https://github.com/mateaix/sie-master.git
-cd mateclaw
+cd sie-master
 
 # 1. Fill in required values
 cp .env.example .env
@@ -188,7 +188,7 @@ vi .env   # see table below
 | Variable | Notes |
 |---|---|
 | `JWT_SECRET` | JWT signing key — generate with `openssl rand -base64 48` |
-| `MATECLAW_CORS_ALLOWED_ORIGINS` | Production allowlist, e.g. `https://mateclaw.example.com` |
+| `MATECLAW_CORS_ALLOWED_ORIGINS` | Production allowlist, e.g. `https://sie-master.example.com` |
 
 Then bring the stack up:
 

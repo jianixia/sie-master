@@ -215,7 +215,7 @@ Electron 主进程通过 Node.js `child_process` 管理 Spring Boot 后端：
     {
       "provider": "github",
       "owner": "matevip",
-      "repo": "mateclaw"
+      "repo": "sie-master"
     }
   ]
 }
@@ -243,7 +243,7 @@ Electron 主进程通过 Node.js `child_process` 管理 Spring Boot 后端：
 
 | 设置 | 用途 |
 |------|------|
-| `appId` | `vip.mate.mateclaw`——系统注册和代码签名 |
+| `appId` | `vip.mate.sie-master`——系统注册和代码签名 |
 | `productName` | 标题栏和安装器里显示的应用名 |
 | `publish` | 自动更新源（GitHub Releases） |
 | `extraResources` | JRE 和 `app.jar` |

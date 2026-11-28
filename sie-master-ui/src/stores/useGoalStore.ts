@@ -74,7 +74,7 @@ export const useGoalStore = defineStore('goal', () => {
     loading.value = true
     try {
       const res: any = await goalApi.findActive(conversationId)
-        // mateclaw axios interceptor returns the R envelope itself:
+        // sie-master axios interceptor returns the R envelope itself:
       // { code, msg, data: Goal | null }. The goal lives at .data; when
       // the conversation has no active goal, .data is null (NOT undefined,
       // so `?? res` would clobber it with the envelope — that was the bug).

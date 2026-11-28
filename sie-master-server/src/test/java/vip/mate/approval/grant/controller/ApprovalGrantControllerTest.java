@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Plain controller tests for {@link ApprovalGrantController} — matches the
- * mateclaw house style (see {@code WikiHotCacheControllerTest},
+ * sie-master house style (see {@code WikiHotCacheControllerTest},
  * {@code WorkflowControllerTest}): no MockMvc, no Spring boot context, just
  * direct method calls with mocked dependencies.
  * <p>

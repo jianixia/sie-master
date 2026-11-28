@@ -366,22 +366,49 @@ public class ModelDiscoveryService {
         long start = System.currentTimeMillis();
 
         try {
+            boolean listed = false;
             if (Boolean.TRUE.equals(provider.getSupportModelDiscovery())) {
-                // 支持模型发现的 provider：调用模型列表 API 验证连接
-                fetchRemoteModels(provider, protocol);
+                try {
+                    // 支持模型发现的 provider：调用模型列表 API 验证连接
+                    fetchRemoteModels(provider, protocol);
+                    listed = true;
+                } catch (Exception discoveryError) {
+                    // 火山方舟的推理 Key 不能访问 /models，会固定返回
+                    // “Required authenticated query context is missing”。
+                    // 这不代表 Key 无效，改用已配置模型的对话请求验证。
+                    if (!isArkModelsListingRejected(discoveryError)) {
+                        throw discoveryError;
+                    }
+                    log.info("[ModelDiscovery] {} rejected model listing; verifying with a chat probe", providerId);
+                }
+            }
+            if (listed) {
                 long latency = System.currentTimeMillis() - start;
                 return TestResult.ok(latency, "连接成功");
-            } else {
-                // 不支持模型发现（如智谱）：用第一个已配置模型发送测试请求
-                List<ModelConfigEntity> models = modelConfigService.listModelsByProvider(providerId);
-                if (models.isEmpty()) {
-                    throw new MateClawException("err.llm.no_model_for_test", "该供应商没有已配置的模型，无法测试连接");
-                }
-                String testModelId = models.get(0).getModelName();
-                String response = sendTestPrompt(provider, protocol, testModelId);
-                long latency = System.currentTimeMillis() - start;
-                return TestResult.ok(latency, response);
             }
+            // 不支持模型发现（如智谱），或方舟列表接口拒绝：用已配置模型发对话请求。
+            // 目录里靠前的内置模型可能不在 Agent Plan 套餐内，遇到不支持的模型就换下一个。
+            List<ModelConfigEntity> models = new java.util.ArrayList<>(modelConfigService.listModelsByProvider(providerId));
+            if (models.isEmpty()) {
+                throw new MateClawException("err.llm.no_model_for_test", "该供应商没有已配置的模型，无法测试连接");
+            }
+            models.sort((a, b) -> Boolean.compare(Boolean.TRUE.equals(b.getIsDefault()), Boolean.TRUE.equals(a.getIsDefault())));
+            Exception unsupported = null;
+            for (ModelConfigEntity model : models) {
+                try {
+                    String response = sendTestPrompt(provider, protocol, model.getModelName());
+                    long latency = System.currentTimeMillis() - start;
+                    return TestResult.ok(latency, response);
+                } catch (Exception probeError) {
+                    if (!isPlanModelUnsupported(probeError)) {
+                        throw probeError;
+                    }
+                    unsupported = probeError;
+                    log.info("[ModelDiscovery] {} model {} is outside the current plan; trying the next one",
+                            providerId, model.getModelName());
+                }
+            }
+            throw unsupported;
         } catch (Exception e) {
             long latency = System.currentTimeMillis() - start;
             return TestResult.fail(latency, extractErrorMessage(e));
@@ -1038,6 +1065,31 @@ public class ModelDiscoveryService {
                 }
             });
         }
+    }
+
+    private static boolean isPlanModelUnsupported(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            String message = current.getMessage();
+            if (message != null && (message.contains("UnsupportedModel")
+                    || message.contains("does not support the agent plan"))) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
+    }
+
+    private static boolean isArkModelsListingRejected(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            String message = current.getMessage();
+            if (message != null && message.contains("Required authenticated query context is missing")) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
     }
 
     private String extractErrorMessage(Exception e) {

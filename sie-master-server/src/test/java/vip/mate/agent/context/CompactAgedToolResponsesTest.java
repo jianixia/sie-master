@@ -90,13 +90,13 @@ class CompactAgedToolResponsesTest {
     @Test
     @DisplayName("Spill-marker bodies keep their on-disk path inside the placeholder for read_file recovery.")
     void spillPathPreserved() {
-        String body = spillBody("browser_use", "/tmp/mateclaw/tool-results/conv-1/tool_abc.txt");
+        String body = spillBody("browser_use", "/tmp/sie-master/tool-results/conv-1/tool_abc.txt");
         List<Message> in = List.of(
                 toolResp("call-old", "browser_use", body),
                 toolResp("call-new", "search", "a".repeat(500)));
         List<Message> out = MANAGER.compactAgedToolResponses(in, 1);
         String compacted = ((ToolResponseMessage) out.get(0)).getResponses().get(0).responseData();
-        assertTrue(compacted.contains("/tmp/mateclaw/tool-results/conv-1/tool_abc.txt"),
+        assertTrue(compacted.contains("/tmp/sie-master/tool-results/conv-1/tool_abc.txt"),
                 "spill path should be preserved in placeholder: " + compacted);
         assertTrue(compacted.contains("read_file"), compacted);
     }

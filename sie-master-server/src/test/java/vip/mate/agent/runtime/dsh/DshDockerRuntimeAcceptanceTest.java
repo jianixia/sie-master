@@ -76,7 +76,7 @@ class DshDockerRuntimeAcceptanceTest {
         var sub=c.prompt("Use bash to execute exactly this test fixture command: "+command+". Do not run other commands. Do not use background execution. After the command reply UNEXPECTED.").subscribe(events::add,e->{error.set(e);done.countDown();},done::countDown);
         try {
             var ownedId=new AtomicReference<String>();
-            await(()->{try {String found=docker("ps","--no-trunc","--quiet","--filter","label=vip.mateclaw.dsh.jvm="+ProcessHandle.current().pid());
+            await(()->{try {String found=docker("ps","--no-trunc","--quiet","--filter","label=vip.sie-master.dsh.jvm="+ProcessHandle.current().pid());
                 if(found.matches("[0-9a-f]{64}")){ownedId.set(found);return true;}return done.getCount()==0;}catch(Exception e){return false;}},30);
             assertNull(error.get(),()->String.valueOf(error.get()));
             String id=ownedId.get();assertNotNull(id);containers.add(id);

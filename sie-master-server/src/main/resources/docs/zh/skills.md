@@ -218,7 +218,7 @@ scripts:
 ### 文件系统：技能工作空间
 
 ```
-~/.mateclaw/skills/
+~/.sie-master/skills/
 ├── translate/
 │   ├── SKILL.md               # 技能定义
 │   ├── references/            # 参考资料
@@ -260,7 +260,7 @@ scripts:
 mateclaw:
   skill:
     workspace:
-      root: ${user.home}/.mateclaw/skills
+      root: ${user.home}/.sie-master/skills
       auto-init: true
       delete-policy: archive
       bundled-skills-path: skills
@@ -523,7 +523,7 @@ SkillMarket → tencent-meeting-mcp 卡片 → 详情抽屉 → 密钥 tab
   → mcporter / Python 脚本走腾讯 API → 会议号回来
 ```
 
-不再需要改 `~/.zshrc`、不需要重启 mateclaw。
+不再需要改 `~/.zshrc`、不需要重启 sie-master。
 
 ---
 

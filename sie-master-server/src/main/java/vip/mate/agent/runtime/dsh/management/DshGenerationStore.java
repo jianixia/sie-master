@@ -32,7 +32,7 @@ public class DshGenerationStore {
     private final SettingCrypto crypto;
 
     public DshGenerationStore(
-            @Value("${mateclaw.agent.runtime.dsh.install-root:${user.home}/.mateclaw/runtimes/deepseek-harness}") String root,
+            @Value("${mateclaw.agent.runtime.dsh.install-root:${user.home}/.sie-master/runtimes/deepseek-harness}") String root,
             ObjectMapper mapper, SettingCrypto crypto) {
         this.root = Path.of(root).toAbsolutePath().normalize();
         this.mapper = mapper;

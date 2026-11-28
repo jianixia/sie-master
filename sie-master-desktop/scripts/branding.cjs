@@ -28,7 +28,7 @@ function loadBrandConfig(rootDir) {
     tagline:        env.BRAND_TAGLINE     || config.tagline     || 'AI Personal Assistant',
     team:           env.BRAND_TEAM        || config.team        || 'sie-master Team',
     copyright:      env.BRAND_COPYRIGHT   || config.copyright   || 'Copyright © 2026 sie-master Team',
-    appId:          env.BRAND_APP_ID      || config.appId       || 'vip.mate.mateclaw',
+    appId:          env.BRAND_APP_ID      || config.appId       || 'vip.mate.sie-master',
     githubUrl:      env.BRAND_GITHUB_URL  || config.githubUrl   || 'https://github.com/matevip/sie-master',
     logoFile:       env.BRAND_LOGO_FILE   || config.logoFile    || 'mateclaw_logo_s.png',
   }
@@ -88,9 +88,8 @@ function buildReplacements(brand) {
   ])
 
   // 7. Brand name (catch-all, must come last)
-  //    Only replace the exact word "sie-master", not "mateclaw" (lowercase,
-  //    which is used in H2 database paths and Spring Boot properties that
-  //    are coupled with the server and must NOT change).
+  //    Only replace the exact word "sie-master". Do not rewrite the
+  //    lowercase "mateclaw" config prefix, H2 path, or Spring properties.
   replacements.push(['sie-master', brand.name])
 
   return replacements

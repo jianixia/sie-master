@@ -39,7 +39,7 @@
 
 `docker/searxng/Dockerfile` 从官方 `searxng/searxng:latest` 派生，**把自定义 `settings.yml` 打进 `/etc/searxng/settings.yml`**。这不是洁癖，是**必须**：
 
-- **上游默认只开 `html` 格式**，mateclaw 后端请求的是 `GET /search?q=...&format=json` —— 默认配置下直接返回 HTML 错误页，`SearXNGSearchProvider` 解析失败返回空列表，UI 显示"搜索暂时不可用"
+- **上游默认只开 `html` 格式**，sie-master 后端请求的是 `GET /search?q=...&format=json` —— 默认配置下直接返回 HTML 错误页，`SearXNGSearchProvider` 解析失败返回空列表，UI 显示"搜索暂时不可用"
 - **上游默认启用反爬 Limiter 插件**，拦截没有 JS / Cookie 的服务端调用，回 HTTP 429
 
 我们的 `docker/searxng/settings.yml` 做了三件事：
@@ -169,7 +169,7 @@ curl -s http://localhost:18080/api/v1/system/browser-health | jq .
 
 ```sh
 git clone https://github.com/mateaix/sie-master.git
-cd mateclaw
+cd sie-master
 
 # 1. 必填项写到 .env
 cp .env.example .env
@@ -180,7 +180,7 @@ vi .env   # 见下方必填表
 
 | 变量 | 说明 |
 |---|---|
-| `DB_PASSWORD` | 应用账号密码（最小权限角色，仅拥有 `mateclaw` schema），建议 16+ 位 + 大小写 + 数字 + 符号 |
+| `DB_PASSWORD` | 应用账号密码（最小权限角色，仅拥有 `sie-master` schema），建议 16+ 位 + 大小写 + 数字 + 符号 |
 | `DB_ADMIN_PASSWORD` | PostgreSQL 引导超级账号密码，仅用于首次初始化与运维，**与上面不同** |
 
 **强烈建议**（不填不会报错，启动日志里 WARN）：
@@ -188,7 +188,7 @@ vi .env   # 见下方必填表
 | 变量 | 说明 |
 |---|---|
 | `JWT_SECRET` | JWT 签名密钥，`openssl rand -base64 48` 生成 |
-| `MATECLAW_CORS_ALLOWED_ORIGINS` | 生产白名单，如 `https://mateclaw.example.com` |
+| `MATECLAW_CORS_ALLOWED_ORIGINS` | 生产白名单，如 `https://sie-master.example.com` |
 
 然后起服务：
 

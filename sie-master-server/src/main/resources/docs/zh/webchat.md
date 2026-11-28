@@ -16,7 +16,7 @@ sie-master 的 WebChat 渠道让外部网站通过纯 HTTP / SSE 接入对话能
 ```html
 <script src="https://<你的部署地址>/sie-master-webchat.umd.js"></script>
 <script>
-  MateClawWebChat.init({
+  SieMasterWebChat.init({
     apiKey: 'your-channel-api-key',   // 从渠道编辑页拿
     server: 'https://<你的部署地址>',  // sie-master 服务地址
     title: '在线客服',

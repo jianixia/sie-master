@@ -215,7 +215,7 @@ electron-updater integration with GitHub Releases.
     {
       "provider": "github",
       "owner": "matevip",
-      "repo": "mateclaw"
+      "repo": "sie-master"
     }
   ]
 }
@@ -243,7 +243,7 @@ Logs, workspace files, skill scripts, wiki content all live alongside the databa
 
 | Setting | Purpose |
 |---------|---------|
-| `appId` | `vip.mate.mateclaw` — system registration and code signing |
+| `appId` | `vip.mate.sie-master` — system registration and code signing |
 | `productName` | App name in title bar and installer |
 | `publish` | Auto-update source (GitHub Releases) |
 | `extraResources` | JRE and `app.jar` |

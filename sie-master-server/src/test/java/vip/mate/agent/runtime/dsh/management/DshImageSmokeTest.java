@@ -77,7 +77,7 @@ class DshImageSmokeTest {
             Files.copy(input, temp.resolve("bash-smoke.mjs"));
         }
         var command = new ArrayList<>(List.of("docker", "run", "--rm", "--platform", "linux/amd64",
-                "--name", "mateclaw-dsh-image-smoke-" + java.util.UUID.randomUUID(),
+                "--name", "sie-master-dsh-image-smoke-" + java.util.UUID.randomUUID(),
                 "--env", "CHECK_DSH_BASH=" + checkBash,
                 "--volume", temp.toAbsolutePath() + ":/checks:ro", "--entrypoint", "bash",
                 System.getenv("MATECLAW_DSH_IMAGE_SMOKE"), "-ec", """

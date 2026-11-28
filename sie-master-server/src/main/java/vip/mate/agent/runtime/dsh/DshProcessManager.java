@@ -27,7 +27,7 @@ public final class DshProcessManager {
                 .orElseThrow(() -> new IllegalStateException("DSH binary is unavailable"));
         Path sessionHome;
         try {
-            sessionHome = Files.createTempDirectory("mateclaw-dsh-" + safeSessionId(session.sessionId()) + "-");
+            sessionHome = Files.createTempDirectory("sie-master-dsh-" + safeSessionId(session.sessionId()) + "-");
         } catch (IOException e) {
             throw new IllegalStateException("Unable to create DSH session home", e);
         }

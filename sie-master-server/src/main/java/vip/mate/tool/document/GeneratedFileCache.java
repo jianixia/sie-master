@@ -63,7 +63,7 @@ public class GeneratedFileCache {
     public static final String DOWNLOAD_PATH_PREFIX = "/api/v1/files/generated/";
 
     /**
-     * Operator-configured public base URL (e.g. {@code https://mateclaw.example.com}).
+     * Operator-configured public base URL (e.g. {@code https://sie-master.example.com}).
      * When set, download links are absolute so they remain usable outside the web
      * UI — IM messages, copied links, external downloads. Empty by default; the
      * resolver then falls back to the current request host, and finally to a

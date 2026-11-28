@@ -48,9 +48,9 @@ class GeneratedFileUrlTest {
     @Test
     @DisplayName("configured base-url → absolute link, trailing slash trimmed")
     void absoluteWhenConfigured() {
-        ReflectionTestUtils.setField(cache, "publicBaseUrl", "https://mateclaw.example.com/");
+        ReflectionTestUtils.setField(cache, "publicBaseUrl", "https://sie-master.example.com/");
         String url = cache.downloadUrl("abc-123");
-        assertEquals("https://mateclaw.example.com/api/v1/files/generated/abc-123", url);
+        assertEquals("https://sie-master.example.com/api/v1/files/generated/abc-123", url);
     }
 
     @Test
@@ -87,17 +87,17 @@ class GeneratedFileUrlTest {
     @DisplayName("shared pattern matches an absolute URL and captures the bare id")
     void patternMatchesAbsolute() {
         Matcher m = GeneratedFileCache.GENERATED_URL_PATTERN
-                .matcher("see https://mateclaw.example.com/api/v1/files/generated/xy-9 now");
+                .matcher("see https://sie-master.example.com/api/v1/files/generated/xy-9 now");
         assertTrue(m.find());
         assertEquals("xy-9", m.group(1), "id group must exclude the scheme://host prefix");
-        assertEquals("https://mateclaw.example.com/api/v1/files/generated/xy-9", m.group(0),
+        assertEquals("https://sie-master.example.com/api/v1/files/generated/xy-9", m.group(0),
                 "full match must include the host so scrubbers replace the whole URL");
     }
 
     @Test
     @DisplayName("scrub of a fake absolute URL leaves no dangling host fragment")
     void scrubAbsoluteFakeLeavesNoHost() {
-        String text = "下载: https://mateclaw.example.com/api/v1/files/generated/"
+        String text = "下载: https://sie-master.example.com/api/v1/files/generated/"
                 + "00000000-0000-0000-0000-000000000000";
         String scrubbed = cache.scrubMissingReferences(text);
         assertFalse(scrubbed.contains("/api/v1/files/generated/"));
@@ -110,7 +110,7 @@ class GeneratedFileUrlTest {
     @DisplayName("scrub of a live absolute URL passes through verbatim for channel rewrite")
     void scrubAbsoluteLivePassesThrough() {
         String id = cache.put("hi".getBytes(), "report.pdf", "application/pdf");
-        String text = "下载: https://mateclaw.example.com/api/v1/files/generated/" + id;
+        String text = "下载: https://sie-master.example.com/api/v1/files/generated/" + id;
         assertEquals(text, cache.scrubMissingReferences(text));
     }
 }

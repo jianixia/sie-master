@@ -1,5 +1,5 @@
 {
-  "name": "mateclaw-dsh-runtime",
+  "name": "sie-master-dsh-runtime",
   "version": "1.0.0",
   "lockfileVersion": 3,
   "requires": true,
@@ -8,7 +8,7 @@
       "dependencies": {
         "@deepseek-ai/dsh": "0.2.0-rc.1"
       },
-      "name": "mateclaw-dsh-runtime",
+      "name": "sie-master-dsh-runtime",
       "version": "1.0.0"
     },
     "node_modules/@agentclientprotocol/sdk": {

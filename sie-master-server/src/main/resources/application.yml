@@ -58,7 +58,7 @@ spring:
     clean-disabled: true
     # Disable Flyway's built-in ${...} placeholder substitution. Some migrations
     # (e.g. V85 ckjia MCP seed) intentionally store ${ENV_VAR} literals so that
-    # mateclaw's runtime header parser (McpClientManager.parseHeaders) can
+    # sie-master's runtime header parser (McpClientManager.parseHeaders) can
     # expand them at request time. Flyway would otherwise try to resolve those
     # tokens at migration time and fail with "No value provided for placeholder".
     # Safe to disable globally because no migration in this project relies on
@@ -167,10 +167,10 @@ mateclaw:
           api-key: ${DEEPSEEK_API_KEY:}
           manifest-url: ${DSH_MANIFEST_URL:}
           github-release-url: ${DSH_GITHUB_RELEASE_URL:https://api.github.com/repos/deepseek-ai/deepseek-harness/releases/latest}
-          install-root: ${DSH_INSTALL_ROOT:${user.home}/.mateclaw/runtimes/deepseek-harness}
+          install-root: ${DSH_INSTALL_ROOT:${user.home}/.sie-master/runtimes/deepseek-harness}
   server:
     # Public base URL used to build absolute download links for tool-generated
-    # files (e.g. https://mateclaw.example.com). Leave empty to fall back to the
+    # files (e.g. https://sie-master.example.com). Leave empty to fall back to the
     # current request's host, and to a relative path when no request is bound.
     # Set this when agents deliver download links to channels/clients that cannot
     # resolve a relative URL (IM messages, copied links, external downloads).
@@ -327,7 +327,7 @@ mateclaw:
       # relocate it onto a persistent volume — in Docker this is pointed at
       # /app/data/skills so the existing server_data volume persists installed
       # skills, accumulated LESSONS.md, and skill runtime files across restarts.
-      root: ${MATECLAW_SKILL_WORKSPACE_ROOT:${user.home}/.mateclaw/skills}
+      root: ${MATECLAW_SKILL_WORKSPACE_ROOT:${user.home}/.sie-master/skills}
       auto-init: true
       delete-policy: archive
     disclosure:
@@ -363,7 +363,7 @@ mateclaw:
       http-retries: 3
   plugin:
     enabled: true
-    user-dir: ${user.home}/.mateclaw/plugins
+    user-dir: ${user.home}/.sie-master/plugins
   # RFC-017: 声明式 Hook 系统
   hooks:
     enabled: true

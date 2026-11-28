@@ -12,7 +12,7 @@ That's the only thing to remember. sie-master is Apache 2.0, self-hosted, and sh
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/mateclaw.git
-cd mateclaw
+cd sie-master
 ```
 
 ### 2. Start the backend

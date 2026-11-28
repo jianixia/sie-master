@@ -7,7 +7,7 @@ import type { ChatAttachment } from '@/types'
  * (useGlobalFileDownloadClick) so AI-generated docx/xlsx/pdf links preview
  * in-place instead of downloading.
  */
-export const OPEN_FILE_PREVIEW_EVENT = 'mateclaw:open-file-preview'
+export const OPEN_FILE_PREVIEW_EVENT = 'sie-master:open-file-preview'
 
 /** The subset of {@link ChatAttachment} a preview needs. */
 export type PreviewTarget = Pick<ChatAttachment, 'name' | 'url'>

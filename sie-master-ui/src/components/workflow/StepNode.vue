@@ -62,7 +62,7 @@ function handleClick(event: MouseEvent) {
   selectStep(props.data as StepNodeData)
   const root = event.currentTarget as HTMLElement | null
   const canvasId = root?.closest('.workflow-canvas')?.getAttribute('data-canvas-id') ?? undefined
-  window.dispatchEvent(new CustomEvent('mateclaw:workflow-step-select', {
+  window.dispatchEvent(new CustomEvent('sie-master:workflow-step-select', {
     detail: { canvasId, data: props.data as StepNodeData },
   }))
 }

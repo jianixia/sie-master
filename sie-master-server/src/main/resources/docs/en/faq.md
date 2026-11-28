@@ -313,7 +313,7 @@ cp ./data/mateclaw.mv.db ./backup/mateclaw-$(date +%Y%m%d).mv.db
 **MySQL (supported self-managed deployment):**
 
 ```bash
-mysqldump -u root -p mateclaw > mateclaw-backup-$(date +%Y%m%d).sql
+mysqldump -u root -p sie-master > mateclaw-backup-$(date +%Y%m%d).sql
 ```
 
 **Docker:**

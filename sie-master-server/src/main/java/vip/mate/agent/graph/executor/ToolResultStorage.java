@@ -37,7 +37,7 @@ import java.util.List;
  * <p>Spill files live under one of, in order:</p>
  * <ol>
  *   <li>{@code ToolResultProperties.storageBaseDir} when explicitly set</li>
- *   <li>{@code <workspaceBasePath>/.mateclaw/tool-results/<conversationId>/} when a workspace is bound</li>
+ *   <li>{@code <workspaceBasePath>/.sie-master/tool-results/<conversationId>/} when a workspace is bound</li>
  *   <li>{@code ${java.io.tmpdir}/mateclaw/tool-results/<conversationId>/} as the universal fallback</li>
  * </ol>
  *
@@ -83,7 +83,7 @@ public class ToolResultStorage {
      * conversation that spilled in a previous run and is then resumed after a
      * restart would have its {@code read_file} of the still-on-disk spill path
      * rejected as a boundary escape until the next spill re-registers the root.
-     * The per-workspace branch ({@code <workspace>/.mateclaw/tool-results}) is
+     * The per-workspace branch ({@code <workspace>/.sie-master/tool-results}) is
      * intentionally not registered here — it already sits inside its own
      * workspace boundary.
      */
@@ -97,7 +97,7 @@ public class ToolResultStorage {
         }
         String tmp = System.getProperty("java.io.tmpdir");
         if (tmp != null && !tmp.isEmpty()) {
-            WorkspacePathGuard.addTrustedRoot(Paths.get(tmp, "mateclaw", "tool-results").toString());
+            WorkspacePathGuard.addTrustedRoot(Paths.get(tmp, "sie-master", "tool-results").toString());
         }
     }
 
@@ -337,7 +337,7 @@ public class ToolResultStorage {
         boolean outsideWorkspace;
         if (MemberFileIsolation.isEnabled()) {
             if (workspaceBasePath == null || workspaceBasePath.isBlank()) return null;
-            base = Paths.get(workspaceBasePath, ".mateclaw", "tool-results");
+            base = Paths.get(workspaceBasePath, ".sie-master", "tool-results");
             outsideWorkspace = false;
         } else if (!props.getStorageBaseDir().isEmpty()) {
             base = Paths.get(props.getStorageBaseDir());
@@ -345,12 +345,12 @@ public class ToolResultStorage {
         } else if (workspaceBasePath != null && !workspaceBasePath.isBlank()) {
             // Inside the workspace boundary already — read_file of these spill
             // files is permitted without an extra trusted-root registration.
-            base = Paths.get(workspaceBasePath, ".mateclaw", "tool-results");
+            base = Paths.get(workspaceBasePath, ".sie-master", "tool-results");
             outsideWorkspace = false;
         } else {
             String tmp = System.getProperty("java.io.tmpdir");
             if (tmp == null || tmp.isEmpty()) return null;
-            base = Paths.get(tmp, "mateclaw", "tool-results");
+            base = Paths.get(tmp, "sie-master", "tool-results");
             outsideWorkspace = true;
         }
         // Register so the retention sweep and conversation-delete hook can
@@ -401,7 +401,7 @@ public class ToolResultStorage {
         }
         String tmp = System.getProperty("java.io.tmpdir");
         if (tmp != null && !tmp.isEmpty()) {
-            roots.add(Paths.get(tmp, "mateclaw", "tool-results"));
+            roots.add(Paths.get(tmp, "sie-master", "tool-results"));
         }
 
         int deleted = 0;
@@ -478,7 +478,7 @@ public class ToolResultStorage {
         }
         String tmp = System.getProperty("java.io.tmpdir");
         if (tmp != null && !tmp.isEmpty()) {
-            roots.add(Paths.get(tmp, "mateclaw", "tool-results"));
+            roots.add(Paths.get(tmp, "sie-master", "tool-results"));
         }
         int deleted = 0;
         for (Path root : roots) {

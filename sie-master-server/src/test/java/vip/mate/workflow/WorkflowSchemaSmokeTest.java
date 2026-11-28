@@ -167,7 +167,7 @@ class WorkflowSchemaSmokeTest {
         assertNotNull(pause.getId());
 
         WorkflowPayloadEntity payload = new WorkflowPayloadEntity();
-        payload.setPayloadUri("mateclaw://payload/1/run/" + run.getId() + "/step/0#input");
+        payload.setPayloadUri("sie-master://payload/1/run/" + run.getId() + "/step/0#input");
         payload.setWorkspaceId(1L);
         payload.setStorageKind("inline");
         payload.setContentBytes("hello".getBytes());

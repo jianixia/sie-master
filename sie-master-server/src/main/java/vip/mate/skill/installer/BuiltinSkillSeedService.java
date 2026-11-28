@@ -76,7 +76,7 @@ public class BuiltinSkillSeedService implements ApplicationRunner {
     /** Workspace root, used as the parent of the snapshot file. Mirrors
      *  {@code SkillWorkspaceProperties#root} so we don't drag the whole
      *  properties bean in for one path lookup. */
-    @Value("${mateclaw.skill.workspace.root:#{systemProperties['user.home'] + '/.mateclaw/skills'}}")
+    @Value("${mateclaw.skill.workspace.root:#{systemProperties['user.home'] + '/.sie-master/skills'}}")
     private String workspaceRoot;
 
     @Override
@@ -240,7 +240,7 @@ public class BuiltinSkillSeedService implements ApplicationRunner {
             int version = toLong(root.get("version"), 0L).intValue();
             long rowCount = toLong(root.get("rowCount"), 0L);
             // Manifest entries arrive as List<Object> — each element may be a
-            // JSON number (Integer/Long) OR a quoted string. The mateclaw
+            // JSON number (Integer/Long) OR a quoted string. The sie-master
             // global ObjectMapper serializes long values as strings to avoid
             // JS precision loss (mtime is 13-digit ms-since-epoch). Coerce
             // both shapes back to long here.
@@ -265,7 +265,7 @@ public class BuiltinSkillSeedService implements ApplicationRunner {
 
     /** Coerce JSON-decoded value to long. Handles both numeric (Integer /
      *  Long / Double) and string-encoded-long forms — the latter is what
-     *  mateclaw's ObjectMapper emits for long fields by default. */
+     *  sie-master's ObjectMapper emits for long fields by default. */
     private static Long toLong(Object value, Long fallback) {
         if (value == null) return fallback;
         if (value instanceof Number n) return n.longValue();
@@ -482,7 +482,7 @@ public class BuiltinSkillSeedService implements ApplicationRunner {
     private String buildConfigJson(SkillFrontmatterParser.ParsedSkillMd parsed) {
         // LinkedHashMap → stable key ordering → stable diff against existing.
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put("upstream", "mateclaw");
+        config.put("upstream", "sie-master");
         config.put("entryFile", "SKILL.md");
 
         SkillFrontmatterParser.SkillDependencies deps = parsed.getDependencies();
@@ -496,7 +496,7 @@ public class BuiltinSkillSeedService implements ApplicationRunner {
             return objectMapper.writeValueAsString(config);
         } catch (Exception e) {
             // Fall back to legacy shape — never break startup over JSON encoding.
-            return "{\"upstream\":\"mateclaw\",\"entryFile\":\"SKILL.md\"}";
+            return "{\"upstream\":\"sie-master\",\"entryFile\":\"SKILL.md\"}";
         }
     }
 

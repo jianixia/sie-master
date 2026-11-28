@@ -206,7 +206,7 @@ function handleDomStepSelect(event: Event) {
   selectStep(detail.data)
 }
 onMounted(() => {
-  window.addEventListener('mateclaw:workflow-step-select', handleDomStepSelect as EventListener)
+  window.addEventListener('sie-master:workflow-step-select', handleDomStepSelect as EventListener)
   flow.onNodeClick((evt) => {
     const data = (evt?.node as Node<StepNodeData> | undefined)?.data
     if (data) selectStep(data)
@@ -259,7 +259,7 @@ watch(fullscreen, (on) => {
   emit('update:fullscreen', on)
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('mateclaw:workflow-step-select', handleDomStepSelect as EventListener)
+  window.removeEventListener('sie-master:workflow-step-select', handleDomStepSelect as EventListener)
   document.removeEventListener('keydown', handleEsc)
   document.body.style.overflow = ''
   // Unmounting while in fullscreen (route change, panel close) must

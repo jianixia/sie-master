@@ -16,7 +16,7 @@ The widget is a zero-dependency browser library shipped in both UMD (`<script>` 
 ```html
 <script src="https://<your-deployment>/sie-master-webchat.umd.js"></script>
 <script>
-  MateClawWebChat.init({
+  SieMasterWebChat.init({
     apiKey: 'your-channel-api-key',   // from the channel edit page
     server: 'https://<your-deployment>',
     title: 'Support',

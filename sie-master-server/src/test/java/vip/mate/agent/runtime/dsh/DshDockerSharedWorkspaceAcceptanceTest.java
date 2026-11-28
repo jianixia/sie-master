@@ -21,7 +21,7 @@ class DshDockerSharedWorkspaceAcceptanceTest {
     private static final String PROBE = """
             import fs from 'node:fs'; import cp from 'node:child_process';
             const root=process.argv[1],expected=process.argv[2];
-            const m=await import('/opt/mateclaw-dsh/node_modules/@deepseek-ai/node-addon-system/lib/index.js');
+            const m=await import('/opt/sie-master-dsh/node_modules/@deepseek-ai/node-addon-system/lib/index.js');
             // Establish that the separate outside tmpfs is writable before confinement.
             fs.writeFileSync('/outside/baseline','outside');
             const code=`const fs=require('fs'),root=process.argv[1],expected=process.argv[2];
@@ -71,7 +71,7 @@ class DshDockerSharedWorkspaceAcceptanceTest {
     private String probe(List<String> daemon,List<String> mounts,String root,String expected) throws Exception {
         String image=System.getenv("MATECLAW_DSH_ACCEPTANCE_DOCKER_IMAGE");
         var identity=new com.sun.security.auth.module.UnixSystem();
-        var args=new ArrayList<>(List.of("create","--pull=never","--label","vip.mateclaw.probe=landlock",
+        var args=new ArrayList<>(List.of("create","--pull=never","--label","vip.sie-master.probe=landlock",
                 "--read-only","--cap-drop=ALL","--security-opt=no-new-privileges",
                 "--user",identity.getUid()+":"+identity.getGid(),
                 "--tmpfs","/tmp:rw,exec,nosuid,nodev,size=128m",
@@ -97,7 +97,7 @@ class DshDockerSharedWorkspaceAcceptanceTest {
         var daemon=daemon();
         String volume="mateclaw-landlock-control-"+UUID.randomUUID();
         String image=System.getenv("MATECLAW_DSH_ACCEPTANCE_DOCKER_IMAGE");
-        docker(daemon,"volume","create","--label","vip.mateclaw.probe=landlock",volume);
+        docker(daemon,"volume","create","--label","vip.sie-master.probe=landlock",volume);
         String binding="type=volume,source="+volume+",target=/workspace";
         try {
             docker(daemon,"run","--rm","--user","0:0","--cap-drop=ALL","--security-opt=no-new-privileges",

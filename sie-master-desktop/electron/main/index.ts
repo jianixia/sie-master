@@ -230,7 +230,7 @@ async function startJavaBackend(): Promise<void> {
     ...process.env,
     JWT_SECRET: getLocalJwtSecret(app.getPath('userData'), process.env.JWT_SECRET),
     // Ensure H2 database is stored in userData
-    SPRING_DATASOURCE_URL: `jdbc:h2:file:${join(workingDir, 'data', 'mateclaw')};MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE`,
+    SPRING_DATASOURCE_URL: `jdbc:h2:file:${join(workingDir, 'data', 'sie-master')};MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE`,
   }
 
   // Spawn Java process

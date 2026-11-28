@@ -35,7 +35,7 @@ class DshDockerSupervisorTest {
                 a=sys.argv[1:]
                 with open(%s,'a') as f: f.write(json.dumps({'argv':a,'secret':os.getenv('DEEPSEEK_API_KEY')})+'\\n')
                 if a[0]=='context': print('"unix:///test/pinned.sock"')
-                elif 'inspect' in a: print(json.dumps({'vip.mateclaw.dsh.version':'0.2.1-rc.2','vip.mateclaw.dsh.lock-sha256':%s}))
+                elif 'inspect' in a: print(json.dumps({'vip.sie-master.dsh.version':'0.2.1-rc.2','vip.sie-master.dsh.lock-sha256':%s}))
                 elif 'create' in a or 'rm' in a: print(%s)
                 elif 'start' in a: time.sleep(30)
                 """.formatted(json.writeValueAsString(calls.toString()),json.writeValueAsString(DshProcessSupervisor.lockHash("0.2.1-rc.2")),json.writeValueAsString(id)));
@@ -59,7 +59,7 @@ class DshDockerSupervisorTest {
     @Test void managedCandidateLauncherResolvesItsExactPackageBeforeCheckingImage() throws Exception {
         Path pkg=Files.createDirectories(root.resolve("sdk/node_modules/@deepseek-ai/dsh"));
         Files.writeString(pkg.resolve("package.json"), "{\"name\":\"@deepseek-ai/dsh\",\"version\":\"0.2.2-rc.1\"}");
-        Files.writeString(root.resolve("sdk/package.json"), "{\"name\":\"mateclaw-dsh-runtime\",\"dependencies\":{\"@deepseek-ai/dsh\":\"0.2.2-rc.1\"}}");
+        Files.writeString(root.resolve("sdk/package.json"), "{\"name\":\"sie-master-dsh-runtime\",\"dependencies\":{\"@deepseek-ai/dsh\":\"0.2.2-rc.1\"}}");
         Path bin=Files.createDirectories(root.resolve("sdk/bin"));
         Path launcher=Files.writeString(bin.resolve("dsh"), "#!/bin/sh\nexit 99\n"); launcher.toFile().setExecutable(true);
         var launch=new DshLaunchSpec(List.of(launcher.toString(),"--profile","sdk"),root.resolve("homes/w/a"),root);
@@ -84,7 +84,7 @@ class DshDockerSupervisorTest {
                 #!/bin/sh
                 case "$*" in
                   *context*) printf '%%s\\n' '"unix:///test/pinned.sock"';;
-                  *inspect*) printf '%%s\\n' '{"vip.mateclaw.dsh.version":"0.2.1-rc.2","vip.mateclaw.dsh.lock-sha256":"wrong"}';;
+                  *inspect*) printf '%%s\\n' '{"vip.sie-master.dsh.version":"0.2.1-rc.2","vip.sie-master.dsh.lock-sha256":"wrong"}';;
                   *) touch '%s'; exit 1;;
                 esac
                 """.formatted(marker));

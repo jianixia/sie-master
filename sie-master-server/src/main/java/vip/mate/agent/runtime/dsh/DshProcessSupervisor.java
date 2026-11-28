@@ -41,15 +41,15 @@ public class DshProcessSupervisor {
         var prefix=dockerPrefix();
         String labelsText=command(prefix,List.of("image","inspect","--format","{{json .Config.Labels}}",image),Map.of());
         var labels=mapper.readTree(labelsText);
-        if (!version.equals(labels.path("vip.mateclaw.dsh.version").asText())
-                || !lockHash(version).equals(labels.path("vip.mateclaw.dsh.lock-sha256").asText()))
+        if (!version.equals(labels.path("vip.sie-master.dsh.version").asText())
+                || !lockHash(version).equals(labels.path("vip.sie-master.dsh.lock-sha256").asText()))
             throw new IOException("DSH_DOCKER_IMAGE_PROVENANCE_MISMATCH");
         // Reuse all existing home/symlink validation before creating a container.
         Map<String,String> sdkEnvironment=new HashMap<>(launch.processBuilder(environment).environment());
         if (launch.cwd().getParent()==null) throw new IOException("DSH_DOCKER_WORKSPACE_ROOT_INVALID");
         String owner=UUID.randomUUID().toString();
-        var args=new ArrayList<>(List.of("create","--pull=never","--name","mateclaw-dsh-"+owner,
-                "--label","vip.mateclaw.dsh.owner="+owner,"--label","vip.mateclaw.dsh.jvm="+ProcessHandle.current().pid(),
+        var args=new ArrayList<>(List.of("create","--pull=never","--name","sie-master-dsh-"+owner,
+                "--label","vip.sie-master.dsh.owner="+owner,"--label","vip.sie-master.dsh.jvm="+ProcessHandle.current().pid(),
                 "--init","--interactive","--cap-drop=ALL","--security-opt=no-new-privileges","--pids-limit=256",
                 "--read-only","--tmpfs","/tmp:rw,exec,nosuid,nodev,size=128m","--user",hostIdentity(),"--workdir",launch.cwd().toString()));
         mount(args,launch.home(),false);mount(args,launch.cwd(),false);
@@ -73,7 +73,7 @@ public class DshProcessSupervisor {
             // started yet. Recover only the exact random name with our ownership label.
             try {
                 String recovered=command(prefix,List.of("container","ls","--all","--no-trunc","--quiet",
-                        "--filter","name=^/mateclaw-dsh-"+owner+"$","--filter","label=vip.mateclaw.dsh.owner="+owner),Map.of());
+                        "--filter","name=^/sie-master-dsh-"+owner+"$","--filter","label=vip.sie-master.dsh.owner="+owner),Map.of());
                 if(recovered.matches("[0-9a-f]{64}")) remove(prefix,recovered);
                 else if(!recovered.isEmpty()) throw new IOException("DSH_DOCKER_CREATE_OWNERSHIP_UNCONFIRMED");
             } catch (Exception cleanup) { failure.addSuppressed(cleanup); }
