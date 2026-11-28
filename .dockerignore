@@ -13,7 +13,7 @@
 **/target
 
 # Desktop / webchat (not needed for server or sites build)
-mateclaw-desktop
+sie-master-desktop
 
 # Data and logs
 data
@@ -24,5 +24,5 @@ data
 *.md
 !docs/**/*.md
 !matevip-sites/**/*.md
-!mateclaw-plugin-api/**
-!mateclaw-server/**
+!sie-master-plugin-api/**
+!sie-master-server/**

@@ -10,7 +10,7 @@ These additions are on `dev` / `3.2.0-SNAPSHOT`; no new stable release or tag is
 - Team access and roster lifecycle: direct team-chat entry, single-team membership, unfinished-task guards on destructive roster changes, lead deletion protection, and rejection of retries for removed assignees.
 - Database upgrades: V205 widens team task status for `awaiting_approval`; V206 stores custom employee snapshots. H2, MySQL and Kingbase migrations are included. Back up database and configuration before upgrading; the changes do not rename existing employees or replace built-in templates.
 
-[Employee guide](mateclaw-server/src/main/resources/docs/en/agents.md) · [Team guide](mateclaw-server/src/main/resources/docs/en/teams.md) · [中文员工指南](mateclaw-server/src/main/resources/docs/zh/agents.md) · [中文团队指南](mateclaw-server/src/main/resources/docs/zh/teams.md)
+[Employee guide](sie-master-server/src/main/resources/docs/en/agents.md) · [Team guide](sie-master-server/src/main/resources/docs/en/teams.md) · [中文员工指南](sie-master-server/src/main/resources/docs/zh/agents.md) · [中文团队指南](sie-master-server/src/main/resources/docs/zh/teams.md)
 
 - Documentation: align contribution branches with `dev`, clarify deployment backups, Flyway validation and rollback, refresh user-guide/README links, and document verified private-to-public synchronization.
 - Website quick start: explicitly build the Docker services on first startup.
@@ -26,7 +26,7 @@ Changes after v3.0.0:
 - DSH: optional 0.2.2-rc.1 on Node.js 24.9+ (24.x); default remains 0.2.0-rc.1. Desktop packaging/signing hardened.
 - Dependencies: Spring Boot 4.1.2, Spring AI 2.0.2, AgentScope Java 2.0.5 and MyBatis Plus 3.5.18.1. Fix synchronous Anthropic final-answer/tool-call selection.
 
-[English release and upgrade notes](mateclaw-server/src/main/resources/docs/en/changelog.md) · [中文更新与升级说明](mateclaw-server/src/main/resources/docs/zh/changelog.md)
+[English release and upgrade notes](sie-master-server/src/main/resources/docs/en/changelog.md) · [中文更新与升级说明](sie-master-server/src/main/resources/docs/zh/changelog.md)
 
 ## 3.0.0 — 2026-10-26
 
@@ -41,15 +41,15 @@ Release date: **2026-10-26**. These notes cover the 3.0.0 stable release. Source
 - Shared prompt budgets inherit model defaults and count effective tool schemas plus one output reserve; AgentScope remains on stable 2.0.4.
 - Latest budget regression: 342 focused tests and 6,509 full-suite tests (50 skipped) with no failures/errors. Real-model acceptance: 18/20 after manual review; tool argument and progress-count failures remain documented in the detailed notes.
 
-[English details](mateclaw-server/src/main/resources/docs/en/changelog.md) · [中文说明](mateclaw-server/src/main/resources/docs/zh/changelog.md)
+[English details](sie-master-server/src/main/resources/docs/en/changelog.md) · [中文说明](sie-master-server/src/main/resources/docs/zh/changelog.md)
 
 ## Finalization, team delivery and deployment
 
 - Long tasks check completion before returning a final answer and can continue unfinished work within runtime limits. Requests that need user input wait for a reply instead of repeatedly starting action turns (#668).
 - When reasoning consumes the response output budget, final-answer generation can retry within runtime limits. DeepSeek Flash thinking controls are applied consistently (#672).
 - Team worker progress retains full result evidence and runtime failure causes. A Team Run publishes completion after final synthesis, keeping worker output, progress and the delivered summary consistent.
-- DSH keeps its reviewed default SDK version; `0.2.1-rc.2` is an opt-in candidate. Docker runtime images pin Node.js 22 and include bubblewrap for Linux sandbox execution (#670). Candidate checks on macOS arm64 do not establish Linux or Windows acceptance; see [DSH setup and limitations](mateclaw-server/src/main/resources/docs/en/deepseek-harness.md).
-- Every backend requires a non-empty `JWT_SECRET` of at least 32 UTF-8 bytes. Desktop local mode generates and persists its secret; source and server deployments must configure and retain theirs. See [configuration](mateclaw-server/src/main/resources/docs/en/config.md).
+- DSH keeps its reviewed default SDK version; `0.2.1-rc.2` is an opt-in candidate. Docker runtime images pin Node.js 22 and include bubblewrap for Linux sandbox execution (#670). Candidate checks on macOS arm64 do not establish Linux or Windows acceptance; see [DSH setup and limitations](sie-master-server/src/main/resources/docs/en/deepseek-harness.md).
+- Every backend requires a non-empty `JWT_SECRET` of at least 32 UTF-8 bytes. Desktop local mode generates and persists its secret; source and server deployments must configure and retain theirs. See [configuration](sie-master-server/src/main/resources/docs/en/config.md).
 
 ## Cumulative changes since 2.3.0
 

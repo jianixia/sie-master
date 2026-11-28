@@ -4,11 +4,11 @@
 > 技能经验审阅与撤回、快照恢复预览、精确记忆编辑、清晰的聊天状态，以及更可靠的模型与工具执行。
 > **dev (3.2.0-SNAPSHOT)**: Java 21 / Spring Boot 4.2.0 / Spring AI 2.1.0 / AgentScope Java 2.0.5.
 
-> [3.1.0 更新说明](mateclaw-server/src/main/resources/docs/zh/changelog.md) · [版本历史](CHANGELOG.md) · [下载发行包](https://github.com/mateaix/sie-master/releases)
+> [3.1.0 更新说明](sie-master-server/src/main/resources/docs/zh/changelog.md) · [版本历史](CHANGELOG.md) · [下载发行包](https://github.com/mateaix/sie-master/releases)
 
 
 <p align="center">
-  <img src="mateclaw-ui/public/logo/sie-logo.svg" alt="sie-master Logo" width="180">
+  <img src="sie-master-ui/public/logo/sie-logo.svg" alt="sie-master Logo" width="180">
 </p>
 
 # 太一（sie-master）
@@ -57,8 +57,8 @@
 
 以下功能位于 `dev / 3.2.0-SNAPSHOT`，不属于已发布的 3.1.0 版本：
 
-- **员工保存为模板**：把原生员工的配置保存为工作区快照，选择共享配置文档，再用新名称招聘员工；保留继承默认、显式禁用和显式绑定的含义，自定义模板招聘前检查依赖。6 个内置模板继续沿用原有流程。[员工模板说明](mateclaw-server/src/main/resources/docs/zh/agents.md)
-- **可选协调员模式**：工作区管理员在 **团队 → 指定团队 → 成员** 中开启，让原生负责人专注派工、跟进与汇总。保留团队任务板移交，限制通用委派、业务工具和模型原生搜索，不覆盖原有能力绑定。[团队协作说明](mateclaw-server/src/main/resources/docs/zh/teams.md)
+- **员工保存为模板**：把原生员工的配置保存为工作区快照，选择共享配置文档，再用新名称招聘员工；保留继承默认、显式禁用和显式绑定的含义，自定义模板招聘前检查依赖。6 个内置模板继续沿用原有流程。[员工模板说明](sie-master-server/src/main/resources/docs/zh/agents.md)
+- **可选协调员模式**：工作区管理员在 **团队 → 指定团队 → 成员** 中开启，让原生负责人专注派工、跟进与汇总。保留团队任务板移交，限制通用委派、业务工具和模型原生搜索，不覆盖原有能力绑定。[团队协作说明](sie-master-server/src/main/resources/docs/zh/teams.md)
 - **与团队对话**：从团队卡片或详情页直接开启负责人新会话，入口遵守聊天权限与负责人可用状态。
 - **派工说明与成员点名**：新任务固定运行目标、描述、验收标准和限制条件，重试沿用说明；负责人聊天展示成员分工与状态，`@` 只表达派工偏好，仍经任务板执行。
 - **编制保护**：未完成任务会阻止移除成员、删除相关员工或团队；团队存在时不能直接删除负责人。一个员工同时只能属于一个团队，暂停团队也占用归属；历史失败任务不能重试给已移除的执行人。
@@ -76,7 +76,7 @@
 - **渠道与 DSH**：拆分钉钉长 Markdown、校验投递回执并保留飞书附件文件名。DSH `0.2.2-rc.1` 是要求 Node.js 24.9+（24.x）的可选候选，默认仍为 `0.2.0-rc.1`。
 - **当前技术栈**：Spring Boot **4.2.0**、Spring AI **2.1.0**、AgentScope Java **2.0.5**、MyBatis Plus **3.5.18.1**。原生 ReAct 和计划单步循环继续遵守 sie-master 的审批、权限、Goal 验收与持久化边界。
 
-源码构建使用 Java 21。升级前备份数据库、workspace、插件与配置，回滚使用升级前备份。[架构与升级说明](mateclaw-server/src/main/resources/docs/zh/changelog.md) · [模型预算规则](mateclaw-server/src/main/resources/docs/zh/models.md)
+源码构建使用 Java 21。升级前备份数据库、workspace、插件与配置，回滚使用升级前备份。[架构与升级说明](sie-master-server/src/main/resources/docs/zh/changelog.md) · [模型预算规则](sie-master-server/src/main/resources/docs/zh/models.md)
 
 ## 三件让它与众不同的事
 
@@ -200,17 +200,17 @@ set -a
 source .env.local
 set +a
 # 从仓库根目录运行，使用根目录下已配置的模型数据库与工作空间
-mvn -pl mateclaw-plugin-api -am install -DskipTests
+mvn -pl sie-master-plugin-api -am install -DskipTests
 SPRING_DATASOURCE_URL="jdbc:h2:file:$PWD/data/mateclaw;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE" \
 MATECLAW_WORKSPACE_SANDBOX_ROOT="$PWD/data/workspace" \
-mvn -pl mateclaw-server spring-boot:run  # http://localhost:18088
+mvn -pl sie-master-server spring-boot:run  # http://localhost:18088
 
 # 前端（新终端，从仓库根目录进入）
-cd mateclaw-ui
+cd sie-master-ui
 npm install && npm run dev -- --host 127.0.0.1    # http://localhost:5173
 ```
 
-新数据库默认登录：`admin` / `admin123`。登录后修改密码，并在 **设置 → 模型** 配置模型。已有模型配置从根目录 `data/` 数据库读取；使用 `mateclaw-server/data/` 会打开另一份数据库。不要提交 `.env.local`，其中 `JWT_SECRET` 必须非空且至少包含 32 个 UTF-8 字节。
+新数据库默认登录：`admin` / `admin123`。登录后修改密码，并在 **设置 → 模型** 配置模型。已有模型配置从根目录 `data/` 数据库读取；使用 `sie-master-server/data/` 会打开另一份数据库。不要提交 `.env.local`，其中 `JWT_SECRET` 必须非空且至少包含 32 个 UTF-8 字节。
 
 日常贡献分支和 PR 以 `dev` 为目标，`main` 用于稳定发布。[操作手册](https://claw.mate.vip/docs/zh/user-guide) · [部署与升级](https://claw.mate.vip/docs/zh/docker-deploy)。
 
@@ -247,14 +247,14 @@ docker compose up -d          # http://localhost:18080
 
 ```
 mateclaw/
-├── mateclaw-server/        Spring Boot 4.2.0 后端（Agent Runtime contract · Native AgentScope + DSH）
-├── mateclaw-ui/            Vue 3 + TypeScript 管理 SPA（构建产物打进后端 JAR）
-├── mateclaw-desktop/       Electron 桌面端（本地内嵌 / 远程集中双模式）
-├── mateclaw-webchat/       网页嵌入式聊天组件（UMD / ES bundle）
-├── mateclaw-plugin-api/    第三方能力插件的 Java SDK
-├── mateclaw-plugin-sample/ 参考插件实现
-├── mateclaw-plugin-mem0/   可选 Mem0 记忆 Provider 插件
-├── mateclaw-plugin-search-sample/ 搜索 Provider SPI 示例
+├── sie-master-server/        Spring Boot 4.2.0 后端（Agent Runtime contract · Native AgentScope + DSH）
+├── sie-master-ui/            Vue 3 + TypeScript 管理 SPA（构建产物打进后端 JAR）
+├── sie-master-desktop/       Electron 桌面端（本地内嵌 / 远程集中双模式）
+├── sie-master-webchat/       网页嵌入式聊天组件（UMD / ES bundle）
+├── sie-master-plugin-api/    第三方能力插件的 Java SDK
+├── sie-master-plugin-sample/ 参考插件实现
+├── sie-master-plugin-mem0/   可选 Mem0 记忆 Provider 插件
+├── sie-master-plugin-search-sample/ 搜索 Provider SPI 示例
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -349,7 +349,7 @@ mateclaw/
 - **长任务看得见** — 常驻「运行总览」侧栏 + 本轮 Token 明细（缓存命中/未命中/写入 + 推理拆分）+ 子 Agent 成本向上滚加 + 生成文件一键下载
 - **装得下真实模型窗口** — 本地模型上下文窗口探测、prefix 注入统一 Token 预算、小上下文降级、工具 schema 预算门——不再被"猜个 32K"坑到预检拒绝或悄悄截断
 - **开放出去** — 知识库 / Deep Research 开放 API（API-Key + 限流 + SSE）、插件化搜索 Provider SPI、MCP 身份透传（把认证用户身份带给 STDIO MCP）
-- **够得着更远** — 桌面端本地内嵌 / 远程集中部署双模式（`mateclaw-desktop` 源码开放）+ 局域网部署模式放开受控内网访问
+- **够得着更远** — 桌面端本地内嵌 / 远程集中部署双模式（`sie-master-desktop` 源码开放）+ 局域网部署模式放开受控内网访问
 - **运营数据一键导出** — Dashboard 9 表 Excel + CLI 命令行离线导出
 
 完整故事见 [v1.7.0 release notes](https://claw.mate.vip/docs/zh/releases/1.7.0)。
@@ -364,7 +364,7 @@ mateclaw/
 
 ## 参与贡献
 
-Fork 或克隆仓库后，按[快速开始](#快速开始)启动前后端；代码约定与检查方式见[贡献指南](mateclaw-server/src/main/resources/docs/zh/contributing.md)。
+Fork 或克隆仓库后，按[快速开始](#快速开始)启动前后端；代码约定与检查方式见[贡献指南](sie-master-server/src/main/resources/docs/zh/contributing.md)。
 
 ---
 

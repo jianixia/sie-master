@@ -4,11 +4,11 @@
 > Reviewable skill lessons, snapshot restore previews, precise memory edits, clearer chat status and more reliable model/tool execution.
 > **dev (3.2.0-SNAPSHOT)**: Java 21 / Spring Boot 4.2.0 / Spring AI 2.1.0 / AgentScope Java 2.0.5.
 
-> [3.1.0 release notes](mateclaw-server/src/main/resources/docs/en/changelog.md) · [Version history](CHANGELOG.md) · [Downloads](https://github.com/mateaix/sie-master/releases)
+> [3.1.0 release notes](sie-master-server/src/main/resources/docs/en/changelog.md) · [Version history](CHANGELOG.md) · [Downloads](https://github.com/mateaix/sie-master/releases)
 
 
 <p align="center">
-  <img src="mateclaw-ui/public/logo/sie-logo.svg" alt="sie-master Logo" width="180">
+  <img src="sie-master-ui/public/logo/sie-logo.svg" alt="sie-master Logo" width="180">
 </p>
 
 # sie-master
@@ -57,8 +57,8 @@ Most AI tools die when their vendor has a bad day. Most forget you the moment th
 
 The following additions are on `dev` / `3.2.0-SNAPSHOT`; they are not part of the published 3.1.0 release:
 
-- **Save an employee as a template:** capture a native employee's configuration in a workspace snapshot, select shared configuration documents, and recruit another employee under a new name. Inheritance, explicit opt-outs, and selected bindings are preserved; custom recruitment checks dependencies before creation. The six built-in templates retain their existing behavior. [Employee templates](mateclaw-server/src/main/resources/docs/en/agents.md)
-- **Opt-in coordinator mode:** in **Teams → team → Members**, workspace admins can make a native lead focus on dispatch, follow-up, and synthesis. Team-board handoff remains available; generic delegation, business tools, and provider-native search are restricted without overwriting saved capability bindings. [Team coordination](mateclaw-server/src/main/resources/docs/en/teams.md)
+- **Save an employee as a template:** capture a native employee's configuration in a workspace snapshot, select shared configuration documents, and recruit another employee under a new name. Inheritance, explicit opt-outs, and selected bindings are preserved; custom recruitment checks dependencies before creation. The six built-in templates retain their existing behavior. [Employee templates](sie-master-server/src/main/resources/docs/en/agents.md)
+- **Opt-in coordinator mode:** in **Teams → team → Members**, workspace admins can make a native lead focus on dispatch, follow-up, and synthesis. Team-board handoff remains available; generic delegation, business tools, and provider-native search are restricted without overwriting saved capability bindings. [Team coordination](sie-master-server/src/main/resources/docs/en/teams.md)
 - **Chat with a team:** start a fresh lead conversation directly from its team card or detail page. The action respects chat access and lead availability.
 - **Task briefings and member mentions:** new tasks save the objective, description, acceptance criteria, and constraints for reuse on retries. Lead chats show member roles and status; `@` expresses a preference while delegation stays on the task board.
 - **Roster protection:** unfinished tasks block member removal and employee/team deletion. A lead cannot be deleted until its team is deleted. One employee belongs to one team at a time, including paused teams; removed or deleted assignees cannot be retried from failed history.
@@ -76,7 +76,7 @@ Changes since [3.0.0](https://claw.mate.vip/docs/en/releases/3.0.0), grouped by 
 - **Channels and DSH:** split long DingTalk Markdown, validate delivery acknowledgements and preserve Feishu attachment names. DSH `0.2.2-rc.1` is an optional Node.js 24.9+ (24.x) candidate; the default remains `0.2.0-rc.1`.
 - **Current stack:** Spring Boot **4.2.0**, Spring AI **2.1.0**, AgentScope Java **2.0.5** and MyBatis Plus **3.5.18.1**. Native ReAct and plan-step loops retain sie-master's approvals, permissions, Goal acceptance and persistence.
 
-Use Java 21 for source builds. Back up the database, workspace, plugins and configuration before migration; use that backup for rollback. [Architecture and upgrade notes](mateclaw-server/src/main/resources/docs/en/changelog.md) · [Model budget rules](mateclaw-server/src/main/resources/docs/en/models.md)
+Use Java 21 for source builds. Back up the database, workspace, plugins and configuration before migration; use that backup for rollback. [Architecture and upgrade notes](sie-master-server/src/main/resources/docs/en/changelog.md) · [Model budget rules](sie-master-server/src/main/resources/docs/en/models.md)
 
 ## Three things that make it different
 
@@ -200,17 +200,17 @@ set -a
 source .env.local
 set +a
 # From the repository root; use its configured models and workspace
-mvn -pl mateclaw-plugin-api -am install -DskipTests
+mvn -pl sie-master-plugin-api -am install -DskipTests
 SPRING_DATASOURCE_URL="jdbc:h2:file:$PWD/data/mateclaw;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE" \
 MATECLAW_WORKSPACE_SANDBOX_ROOT="$PWD/data/workspace" \
-mvn -pl mateclaw-server spring-boot:run  # http://localhost:18088
+mvn -pl sie-master-server spring-boot:run  # http://localhost:18088
 
 # Frontend (new terminal, from the repository root)
-cd mateclaw-ui
+cd sie-master-ui
 npm install && npm run dev -- --host 127.0.0.1    # http://localhost:5173
 ```
 
-On a fresh database, log in with `admin` / `admin123`, change the password, then configure a model in **Settings → Models**. Existing model settings are read from the root `data/` database; starting against `mateclaw-server/data/` opens a different database. Keep `.env.local` private and set a non-empty `JWT_SECRET` of at least 32 UTF-8 bytes.
+On a fresh database, log in with `admin` / `admin123`, change the password, then configure a model in **Settings → Models**. Existing model settings are read from the root `data/` database; starting against `sie-master-server/data/` opens a different database. Keep `.env.local` private and set a non-empty `JWT_SECRET` of at least 32 UTF-8 bytes.
 
 For contribution branches and PRs, use `dev`; `main` tracks stable releases. [User manual](https://claw.mate.vip/docs/en/user-guide) · [Deployment and upgrades](https://claw.mate.vip/docs/en/docker-deploy).
 
@@ -247,14 +247,14 @@ Download from [GitHub Releases](https://github.com/mateaix/sie-master/releases).
 
 ```
 mateclaw/
-├── mateclaw-server/        Spring Boot 4.2.0 backend (Agent Runtime contract, native AgentScope + DSH)
-├── mateclaw-ui/            Vue 3 + TypeScript admin SPA (built into the server JAR)
-├── mateclaw-desktop/       Electron desktop app (local-embedded / remote-centralized)
-├── mateclaw-webchat/       Embeddable chat widget (UMD / ES bundles)
-├── mateclaw-plugin-api/    Java SDK for third-party capability plugins
-├── mateclaw-plugin-sample/ Reference plugin implementation
-├── mateclaw-plugin-mem0/   Optional Mem0 memory-provider plugin
-├── mateclaw-plugin-search-sample/ Search Provider SPI example
+├── sie-master-server/        Spring Boot 4.2.0 backend (Agent Runtime contract, native AgentScope + DSH)
+├── sie-master-ui/            Vue 3 + TypeScript admin SPA (built into the server JAR)
+├── sie-master-desktop/       Electron desktop app (local-embedded / remote-centralized)
+├── sie-master-webchat/       Embeddable chat widget (UMD / ES bundles)
+├── sie-master-plugin-api/    Java SDK for third-party capability plugins
+├── sie-master-plugin-sample/ Reference plugin implementation
+├── sie-master-plugin-mem0/   Optional Mem0 memory-provider plugin
+├── sie-master-plugin-search-sample/ Search Provider SPI example
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -349,7 +349,7 @@ Full story in the [v1.8.0 release notes](https://claw.mate.vip/docs/en/releases/
 - **Long tasks are visible** — an always-on Run Overview rail + a per-turn token breakdown (cache hit/miss/write + reasoning split) + sub-agent cost rolled up + one-click generated-file download
 - **Fits the real model window** — local-model context-window probing, a unified token budget for prefix injection, small-context degradation, and tool-schema budget gating — no more "guess 32K" pre-flight rejections or silent truncation
 - **Opens up** — a knowledge-base + Deep Research open API (API-key + rate limit + SSE), a pluggable search Provider SPI, and MCP identity forwarding (carry the authenticated user's identity into a STDIO MCP)
-- **Reaches further** — desktop local-embedded / remote-centralized dual mode (with `mateclaw-desktop` source opened) + a LAN deployment mode for controlled intranet access
+- **Reaches further** — desktop local-embedded / remote-centralized dual mode (with `sie-master-desktop` source opened) + a LAN deployment mode for controlled intranet access
 - **One-click operational data export** — Dashboard 9-sheet Excel + a CLI for offline export
 
 Full story in the [v1.7.0 release notes](https://claw.mate.vip/docs/en/releases/1.7.0).
@@ -364,7 +364,7 @@ Full story in the [v1.7.0 release notes](https://claw.mate.vip/docs/en/releases/
 
 ## Contributing
 
-Fork or clone the repository, follow [Quick start](#quick-start), then see the [contribution guide](mateclaw-server/src/main/resources/docs/en/contributing.md) for code conventions and checks.
+Fork or clone the repository, follow [Quick start](#quick-start), then see the [contribution guide](sie-master-server/src/main/resources/docs/en/contributing.md) for code conventions and checks.
 
 ---
 

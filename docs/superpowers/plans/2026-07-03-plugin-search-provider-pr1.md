@@ -2,20 +2,20 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 第三方以独立 jar 实现 `PluginSearchProvider` 并丢进插件目录，即可为 `web_search` 工具新增搜索源，mateclaw-server 源码零改动。
+**Goal:** 第三方以独立 jar 实现 `PluginSearchProvider` 并丢进插件目录，即可为 `web_search` 工具新增搜索源，sie-master-server 源码零改动。
 
-**Architecture:** 在 `mateclaw-plugin-api` 新增 SEARCH 插件类型与自包含 SDK 接口；server 侧用 `PluginSearchBridge` 把插件接口适配成核心 `SearchProvider`，`SearchProviderRegistry` 从 immutable 改为"Spring bean 基底 + 插件区合并视图"；生命周期（注册/disable 反注册/加载失败 rollback）与现有 TOOL/CHANNEL/MEMORY/PROVIDER 四类完全对称。
+**Architecture:** 在 `sie-master-plugin-api` 新增 SEARCH 插件类型与自包含 SDK 接口；server 侧用 `PluginSearchBridge` 把插件接口适配成核心 `SearchProvider`，`SearchProviderRegistry` 从 immutable 改为"Spring bean 基底 + 插件区合并视图"；生命周期（注册/disable 反注册/加载失败 rollback）与现有 TOOL/CHANNEL/MEMORY/PROVIDER 四类完全对称。
 
-**Tech Stack:** Java 21 / Spring Boot 3.5 / Maven 多模块 reactor（`mateclaw-plugin-api` → `mateclaw-server` → samples）/ JUnit 5 + Mockito。
+**Tech Stack:** Java 21 / Spring Boot 3.5 / Maven 多模块 reactor（`sie-master-plugin-api` → `sie-master-server` → samples）/ JUnit 5 + Mockito。
 
 **上游 issue:** https://github.com/mateaix/sie-master/issues/477（已获认可后动工）
 **设计文档:** `docs/superpowers/specs/2026-07-03-plugin-search-provider-design.md`
 
 **背景速览（给零上下文的执行者）：**
 - 核心接口 `vip.mate.tool.search.SearchProvider`（server 模块）：`id()/label()/requiresCredential()/autoDetectOrder()/isAvailable(SystemSettingsDTO)/search(SearchQuery, SystemSettingsDTO)`。内置 4 个实现（serper/tavily/searxng/duckduckgo）是 `@Component`。
-- `SearchProviderRegistry`（`mateclaw-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java`）构造器注入 `List<SearchProvider>`，`resolve(config)` 三分支：显式配置 → 按 `autoDetectOrder` 找有 credential 的 → keyless 兜底。
+- `SearchProviderRegistry`（`sie-master-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java`）构造器注入 `List<SearchProvider>`，`resolve(config)` 三分支：显式配置 → 按 `autoDetectOrder` 找有 credential 的 → keyless 兜底。
 - 插件系统：`PluginManager`（`@RequiredArgsConstructor`，字段即依赖）从文件系统加载 jar（`URLClassLoader`），`PluginContextImpl` 是插件看到的平台 API，`LoadedPlugin` 记录插件注册了什么以便 disable 时反注册。
-- 构建命令均从仓库根执行；server 单测在 `mateclaw-server/` 下执行。
+- 构建命令均从仓库根执行；server 单测在 `sie-master-server/` 下执行。
 
 ---
 
@@ -47,10 +47,10 @@ git commit -m "docs: add plugin search provider design spec and plan (#477)"
 ### Task 2: SDK — PluginType.SEARCH + search 包（纯新增，无行为变化）
 
 **Files:**
-- Modify: `mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/PluginType.java`
-- Create: `mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchQuery.java`
-- Create: `mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchResult.java`
-- Create: `mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchProvider.java`
+- Modify: `sie-master-plugin-api/src/main/java/vip/mate/plugin/api/PluginType.java`
+- Create: `sie-master-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchQuery.java`
+- Create: `sie-master-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchResult.java`
+- Create: `sie-master-plugin-api/src/main/java/vip/mate/plugin/api/search/PluginSearchProvider.java`
 
 注意：**本任务不改 `PluginContext`**（接口加方法会导致 server 模块的 `PluginContextImpl` 编译失败；那一步放在 Task 5 与实现同 commit，保证每个 commit 可编译）。
 
@@ -76,8 +76,8 @@ package vip.mate.plugin.api.search;
 /**
  * Search query passed from the platform to a plugin search provider.
  * <p>
- * Self-contained SDK type — must not depend on any mateclaw-server class,
- * because plugin JARs are compiled only against mateclaw-plugin-api.
+ * Self-contained SDK type — must not depend on any sie-master-server class,
+ * because plugin JARs are compiled only against sie-master-plugin-api.
  *
  * @param query     search keywords (never null/blank)
  * @param freshness time-range filter: day / week / month / year (nullable)
@@ -186,7 +186,7 @@ public interface PluginSearchProvider {
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-mvn -q -pl mateclaw-plugin-api install -DskipTests
+mvn -q -pl sie-master-plugin-api install -DskipTests
 ```
 
 预期：BUILD SUCCESS。
@@ -194,7 +194,7 @@ mvn -q -pl mateclaw-plugin-api install -DskipTests
 - [ ] **Step 6: Commit**
 
 ```bash
-git add mateclaw-plugin-api/
+git add sie-master-plugin-api/
 git commit -m "feat(plugin-api): add SEARCH plugin type and PluginSearchProvider SPI (#477)"
 ```
 
@@ -203,8 +203,8 @@ git commit -m "feat(plugin-api): add SEARCH plugin type and PluginSearchProvider
 ### Task 3: SearchProviderRegistry 可变化（TDD）
 
 **Files:**
-- Test: `mateclaw-server/src/test/java/vip/mate/tool/search/SearchProviderRegistryPluginTest.java`（新建，目录也新建）
-- Modify: `mateclaw-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java`
+- Test: `sie-master-server/src/test/java/vip/mate/tool/search/SearchProviderRegistryPluginTest.java`（新建，目录也新建）
+- Modify: `sie-master-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java`
 
 - [ ] **Step 1: 写失败测试**
 
@@ -344,7 +344,7 @@ class SearchProviderRegistryPluginTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test -Dtest=SearchProviderRegistryPluginTest
 ```
 
@@ -430,7 +430,7 @@ import java.util.concurrent.ConcurrentHashMap;
 - [ ] **Step 4: 跑测试确认通过**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test -Dtest=SearchProviderRegistryPluginTest
 ```
 
@@ -440,8 +440,8 @@ mvn test -Dtest=SearchProviderRegistryPluginTest
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-git add mateclaw-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java \
-        mateclaw-server/src/test/java/vip/mate/tool/search/SearchProviderRegistryPluginTest.java
+git add sie-master-server/src/main/java/vip/mate/tool/search/SearchProviderRegistry.java \
+        sie-master-server/src/test/java/vip/mate/tool/search/SearchProviderRegistryPluginTest.java
 git commit -m "feat(search): make SearchProviderRegistry accept runtime plugin providers (#477)"
 ```
 
@@ -450,8 +450,8 @@ git commit -m "feat(search): make SearchProviderRegistry accept runtime plugin p
 ### Task 4: PluginSearchBridge（TDD）
 
 **Files:**
-- Test: `mateclaw-server/src/test/java/vip/mate/plugin/bridge/PluginSearchBridgeTest.java`（新建，目录也新建）
-- Create: `mateclaw-server/src/main/java/vip/mate/plugin/bridge/PluginSearchBridge.java`
+- Test: `sie-master-server/src/test/java/vip/mate/plugin/bridge/PluginSearchBridgeTest.java`（新建，目录也新建）
+- Create: `sie-master-server/src/main/java/vip/mate/plugin/bridge/PluginSearchBridge.java`
 
 - [ ] **Step 1: 写失败测试**
 
@@ -582,7 +582,7 @@ class PluginSearchBridgeTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test -Dtest=PluginSearchBridgeTest
 ```
 
@@ -683,7 +683,7 @@ public class PluginSearchBridge implements SearchProvider {
 - [ ] **Step 4: 跑测试确认通过**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test -Dtest=PluginSearchBridgeTest
 ```
 
@@ -693,8 +693,8 @@ mvn test -Dtest=PluginSearchBridgeTest
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-git add mateclaw-server/src/main/java/vip/mate/plugin/bridge/PluginSearchBridge.java \
-        mateclaw-server/src/test/java/vip/mate/plugin/bridge/PluginSearchBridgeTest.java
+git add sie-master-server/src/main/java/vip/mate/plugin/bridge/PluginSearchBridge.java \
+        sie-master-server/src/test/java/vip/mate/plugin/bridge/PluginSearchBridgeTest.java
 git commit -m "feat(plugin): bridge PluginSearchProvider to the core SearchProvider chain (#477)"
 ```
 
@@ -703,12 +703,12 @@ git commit -m "feat(plugin): bridge PluginSearchProvider to the core SearchProvi
 ### Task 5: 注册入口 + 生命周期（PluginContext / PluginContextImpl / LoadedPlugin / PluginManager / PluginInfo）
 
 **Files:**
-- Modify: `mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/PluginContext.java`
-- Modify: `mateclaw-server/src/main/java/vip/mate/plugin/PluginContextImpl.java`
-- Modify: `mateclaw-server/src/main/java/vip/mate/plugin/LoadedPlugin.java`
-- Modify: `mateclaw-server/src/main/java/vip/mate/plugin/PluginManager.java`（字段 + 构造点 + rollback + disable + listPlugins）
-- Modify: `mateclaw-server/src/main/java/vip/mate/plugin/model/PluginInfo.java`
-- Test: `mateclaw-server/src/test/java/vip/mate/plugin/PluginContextImplSearchTest.java`（新建）
+- Modify: `sie-master-plugin-api/src/main/java/vip/mate/plugin/api/PluginContext.java`
+- Modify: `sie-master-server/src/main/java/vip/mate/plugin/PluginContextImpl.java`
+- Modify: `sie-master-server/src/main/java/vip/mate/plugin/LoadedPlugin.java`
+- Modify: `sie-master-server/src/main/java/vip/mate/plugin/PluginManager.java`（字段 + 构造点 + rollback + disable + listPlugins）
+- Modify: `sie-master-server/src/main/java/vip/mate/plugin/model/PluginInfo.java`
+- Test: `sie-master-server/src/test/java/vip/mate/plugin/PluginContextImplSearchTest.java`（新建）
 
 接口加方法会让 `PluginContextImpl` 编译失败，因此本任务的接口与实现**必须同一 commit**。
 
@@ -823,7 +823,7 @@ class PluginContextImplSearchTest {
 - [ ] **Step 2: 跑测试确认失败**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test -Dtest=PluginContextImplSearchTest
 ```
 
@@ -940,8 +940,8 @@ import vip.mate.tool.search.SearchProviderRegistry;
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-mvn -q -pl mateclaw-plugin-api install -DskipTests
-cd mateclaw-server
+mvn -q -pl sie-master-plugin-api install -DskipTests
+cd sie-master-server
 mvn test -Dtest='PluginContextImplSearchTest,SearchProviderRegistryPluginTest,PluginSearchBridgeTest'
 ```
 
@@ -951,30 +951,30 @@ mvn test -Dtest='PluginContextImplSearchTest,SearchProviderRegistryPluginTest,Pl
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-git add mateclaw-plugin-api/src/main/java/vip/mate/plugin/api/PluginContext.java \
-        mateclaw-server/src/main/java/vip/mate/plugin/ \
-        mateclaw-server/src/test/java/vip/mate/plugin/PluginContextImplSearchTest.java
+git add sie-master-plugin-api/src/main/java/vip/mate/plugin/api/PluginContext.java \
+        sie-master-server/src/main/java/vip/mate/plugin/ \
+        sie-master-server/src/test/java/vip/mate/plugin/PluginContextImplSearchTest.java
 git commit -m "feat(plugin): registerSearchProvider lifecycle — register, disable, rollback (#477)"
 ```
 
 ---
 
-### Task 6: 参考实现 — mateclaw-plugin-search-sample 模块
+### Task 6: 参考实现 — sie-master-plugin-search-sample 模块
 
 **Files:**
 - Modify: `pom.xml`（根，`<modules>` 加一行）
-- Create: `mateclaw-plugin-search-sample/pom.xml`
-- Create: `mateclaw-plugin-search-sample/src/main/resources/mateclaw-plugin.json`
-- Create: `mateclaw-plugin-search-sample/src/main/java/vip/mate/plugin/sample/search/SimpleSearchPlugin.java`
+- Create: `sie-master-plugin-search-sample/pom.xml`
+- Create: `sie-master-plugin-search-sample/src/main/resources/mateclaw-plugin.json`
+- Create: `sie-master-plugin-search-sample/src/main/java/vip/mate/plugin/sample/search/SimpleSearchPlugin.java`
 
-设计说明：spec §3.6 说"sample 模块增加参考实现"，但一个插件 jar 只有一个 manifest（一个 type/entrypoint），往现有 `mateclaw-plugin-sample`（type=tool 的 HelloPlugin）里塞 search 会破坏它的演示语义，因此新建独立 sample 模块。实现刻意最小：调一个可配 `baseUrl` 的 JSON 搜索端点（约定响应 `{"results":[{"title","url","snippet"}]}`），JSON 解析用 Jackson（provided，平台父 ClassLoader 提供），HTTP 用 JDK `java.net.http`，零额外依赖。
+设计说明：spec §3.6 说"sample 模块增加参考实现"，但一个插件 jar 只有一个 manifest（一个 type/entrypoint），往现有 `sie-master-plugin-sample`（type=tool 的 HelloPlugin）里塞 search 会破坏它的演示语义，因此新建独立 sample 模块。实现刻意最小：调一个可配 `baseUrl` 的 JSON 搜索端点（约定响应 `{"results":[{"title","url","snippet"}]}`），JSON 解析用 Jackson（provided，平台父 ClassLoader 提供），HTTP 用 JDK `java.net.http`，零额外依赖。
 
 - [ ] **Step 1: 根 pom 加 module**
 
-`pom.xml` 的 `<modules>` 中 `mateclaw-plugin-sample` 之后加：
+`pom.xml` 的 `<modules>` 中 `sie-master-plugin-sample` 之后加：
 
 ```xml
-        <module>mateclaw-plugin-search-sample</module>
+        <module>sie-master-plugin-search-sample</module>
 ```
 
 - [ ] **Step 2: 模块 pom**
@@ -993,7 +993,7 @@ git commit -m "feat(plugin): registerSearchProvider lifecycle — register, disa
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>mateclaw-plugin-search-sample</artifactId>
+    <artifactId>sie-master-plugin-search-sample</artifactId>
     <packaging>jar</packaging>
 
     <name>sie-master Search Provider Sample Plugin</name>
@@ -1003,7 +1003,7 @@ git commit -m "feat(plugin): registerSearchProvider lifecycle — register, disa
         <!-- sie-master Plugin API -->
         <dependency>
             <groupId>vip.mate</groupId>
-            <artifactId>mateclaw-plugin-api</artifactId>
+            <artifactId>sie-master-plugin-api</artifactId>
             <scope>provided</scope>
         </dependency>
 
@@ -1193,16 +1193,16 @@ public class SimpleSearchPlugin implements MateClawPlugin {
 
 ```bash
 cd /Users/connor/workspace/ai-lab/mateclaw
-mvn -q -pl mateclaw-plugin-search-sample -am package -DskipTests
-ls mateclaw-plugin-search-sample/target/*.jar
+mvn -q -pl sie-master-plugin-search-sample -am package -DskipTests
+ls sie-master-plugin-search-sample/target/*.jar
 ```
 
-预期：BUILD SUCCESS，产出 `mateclaw-plugin-search-sample-1.7.0-SNAPSHOT.jar`。
+预期：BUILD SUCCESS，产出 `sie-master-plugin-search-sample-1.7.0-SNAPSHOT.jar`。
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add pom.xml mateclaw-plugin-search-sample/
+git add pom.xml sie-master-plugin-search-sample/
 git commit -m "feat(plugin): add search provider sample plugin module (#477)"
 ```
 
@@ -1213,7 +1213,7 @@ git commit -m "feat(plugin): add search provider sample plugin module (#477)"
 - [ ] **Step 1: server 全量测试回归**
 
 ```bash
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn test
 ```
 
@@ -1223,8 +1223,8 @@ mvn test
 
 ```bash
 mkdir -p ~/.mateclaw/plugins
-cp /Users/connor/workspace/ai-lab/mateclaw/mateclaw-plugin-search-sample/target/mateclaw-plugin-search-sample-*.jar ~/.mateclaw/plugins/
-cd /Users/connor/workspace/ai-lab/mateclaw/mateclaw-server
+cp /Users/connor/workspace/ai-lab/mateclaw/sie-master-plugin-search-sample/target/sie-master-plugin-search-sample-*.jar ~/.mateclaw/plugins/
+cd /Users/connor/workspace/ai-lab/mateclaw/sie-master-server
 mvn spring-boot:run
 ```
 
@@ -1238,7 +1238,7 @@ mvn spring-boot:run
 验证完清理：
 
 ```bash
-rm ~/.mateclaw/plugins/mateclaw-plugin-search-sample-*.jar
+rm ~/.mateclaw/plugins/sie-master-plugin-search-sample-*.jar
 ```
 
 - [ ] **Step 3: 若有问题修复后补 commit；全部通过则进入 Task 8**
@@ -1263,9 +1263,9 @@ gh pr create --repo mateaix/mateclaw --base dev \
 Closes 部分 #477（PR-1：SDK + 桥接 + registry；PR-2 的 catalog 接口与设置页重构另行提交）。
 
 ## 改动
-- `mateclaw-plugin-api`: `PluginType.SEARCH` + `vip.mate.plugin.api.search` 包（`PluginSearchProvider`/`PluginSearchQuery`/`PluginSearchResult`，自包含、不依赖 server 类）+ `PluginContext.registerSearchProvider()`
-- `mateclaw-server`: `PluginSearchBridge`（适配核心 `SearchProvider`）；`SearchProviderRegistry` 支持运行时注册/反注册插件 provider（合并视图，id 冲突拒绝）；`PluginManager` disable/rollback 反注册与现有四类对称；`PluginInfo` 暴露 `registeredSearchProviders`
-- 新模块 `mateclaw-plugin-search-sample`：type=search 的最小参考实现（可配 baseUrl/apiKey 的 JSON 端点）
+- `sie-master-plugin-api`: `PluginType.SEARCH` + `vip.mate.plugin.api.search` 包（`PluginSearchProvider`/`PluginSearchQuery`/`PluginSearchResult`，自包含、不依赖 server 类）+ `PluginContext.registerSearchProvider()`
+- `sie-master-server`: `PluginSearchBridge`（适配核心 `SearchProvider`）；`SearchProviderRegistry` 支持运行时注册/反注册插件 provider（合并视图，id 冲突拒绝）；`PluginManager` disable/rollback 反注册与现有四类对称；`PluginInfo` 暴露 `registeredSearchProviders`
+- 新模块 `sie-master-plugin-search-sample`：type=search 的最小参考实现（可配 baseUrl/apiKey 的 JSON 端点）
 
 ## 测试
 - `SearchProviderRegistryPluginTest`（7）：合并排序 / getById / 内置与插件 id 冲突 / resolve 三分支含插件项 / 反注册回退

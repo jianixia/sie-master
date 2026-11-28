@@ -30,10 +30,10 @@ nbdist/
 .nb-gradle/
 
 ### frontend build artifacts ###
-# Vite's primary output goes to mateclaw-server/.../static; the only thing
+# Vite's primary output goes to sie-master-server/.../static; the only thing
 # that lands here is rollup-plugin-visualizer's stats.html when running
 # ANALYZE=1 pnpm build.
-mateclaw-ui/dist/
+sie-master-ui/dist/
 
 ### maven ###
 target/
@@ -45,7 +45,7 @@ target/
 
 ### logs ####
 /logs/
-mateclaw-server/logs/
+sie-master-server/logs/
 *.log
 
 ### temp ignore ###
@@ -76,13 +76,13 @@ pom.xml.versionsBackup
 .gstack/
 
 # mateclaw static build output (do not commit)
-mateclaw-server/src/main/resources/static/
+sie-master-server/src/main/resources/static/
 
 # Maven must not materialize an unresolved property as a literal directory.
 **/${project.build.directory}/
 
 # mateclaw local runtime data (H2 DB, logs, etc. - do not commit)
-mateclaw-server/data/
+sie-master-server/data/
 .sessions/
 /data/
 

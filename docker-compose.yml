@@ -81,13 +81,13 @@ services:
       - mateclaw-net
 
   # sie-master 后端服务
-  mateclaw-server:
+  sie-master-server:
     build:
       context: .
-      dockerfile: mateclaw-server/Dockerfile
+      dockerfile: sie-master-server/Dockerfile
       args:
         MAVEN_FLAGS: ${MAVEN_FLAGS:-}
-    container_name: mateclaw-server
+    container_name: sie-master-server
     restart: unless-stopped
     depends_on:
       postgres:

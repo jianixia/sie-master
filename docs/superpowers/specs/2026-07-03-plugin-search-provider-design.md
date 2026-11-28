@@ -2,7 +2,7 @@
 
 日期：2026-07-03
 状态：待评审
-相关：`vip.mate.tool.search`（现有搜索 provider 链）、`mateclaw-plugin-api`（插件 SDK）、`/settings/system` 搜索设置区块
+相关：`vip.mate.tool.search`（现有搜索 provider 链）、`sie-master-plugin-api`（插件 SDK）、`/settings/system` 搜索设置区块
 
 ## 1. 背景与问题
 
@@ -10,7 +10,7 @@
 
 当前 `SearchProviderRegistry` 通过 Spring 构造器注入 `List<SearchProvider>` 收集 provider，只认同一 `ApplicationContext` 里的 bean。要新增一个搜索源，唯一办法是**在 `vip.mate.tool.search` 源码树里加 `@Component` 类并重新编译部署整个 server**。
 
-而项目已有一套真正的运行时插件系统（`mateclaw-plugin-api` + `PluginManager`）：独立 jar 丢进 `~/.mateclaw/plugins/` 或工作区 `plugins/`，`URLClassLoader` 隔离加载，支持运行时 enable/disable，配置走 manifest 声明的 schema（`mateclaw-plugin.json` 的 `config` 字段）+ `plugin` 表 `config_json` 持久化 + `PUT /api/v1/plugins/{name}/config` 接口。但 `PluginType` 只有 `TOOL / PROVIDER(LLM) / CHANNEL / MEMORY` 四类，**没有 SEARCH**，`PluginContext` 也没有对应注册方法。
+而项目已有一套真正的运行时插件系统（`sie-master-plugin-api` + `PluginManager`）：独立 jar 丢进 `~/.mateclaw/plugins/` 或工作区 `plugins/`，`URLClassLoader` 隔离加载，支持运行时 enable/disable，配置走 manifest 声明的 schema（`mateclaw-plugin.json` 的 `config` 字段）+ `plugin` 表 `config_json` 持久化 + `PUT /api/v1/plugins/{name}/config` 接口。但 `PluginType` 只有 `TOOL / PROVIDER(LLM) / CHANNEL / MEMORY` 四类，**没有 SEARCH**，`PluginContext` 也没有对应注册方法。
 
 LLM provider 已有"内置 `@Component` 链 + 插件注册表"双轨并存的先例（`ModelProviderService.pluginChatModels`），搜索 provider 缺的就是同构的第二轨。
 
@@ -25,7 +25,7 @@ LLM provider 已有"内置 `@Component` 链 + 插件注册表"双轨并存的先
 ## 2. 目标 / 非目标
 
 **目标**
-1. 第三方以独立 jar 形式提供搜索 provider：实现 SDK 接口 + manifest 声明，丢进 plugins 目录即用，**mateclaw-server 源码零改动**。
+1. 第三方以独立 jar 形式提供搜索 provider：实现 SDK 接口 + manifest 声明，丢进 plugins 目录即用，**sie-master-server 源码零改动**。
 2. 搜索设置页：主 provider 选择动态化（含插件 provider 与"自动选择"）、按 provider 分组折叠、显示当前实际生效的 provider。
 3. 补上 schema 驱动的插件配置表单（服务所有插件类型，不只 search）。
 
@@ -36,7 +36,7 @@ LLM provider 已有"内置 `@Component` 链 + 插件注册表"双轨并存的先
 
 ## 3. 设计
 
-### 3.1 SDK 侧（`mateclaw-plugin-api`）
+### 3.1 SDK 侧（`sie-master-plugin-api`）
 
 新增 `vip.mate.plugin.api.search` 包，接口**不依赖任何 server 类**（jar 隔离加载下的硬约束；对比核心 `SearchProvider` 依赖 `SystemSettingsDTO`，SDK 版必须自包含）：
 
@@ -113,7 +113,7 @@ public record PluginSearchResult(String title, String url, String snippet, Strin
 - 该表单对所有 `PluginType` 通用，非 search 专属。
 - 注意：manifest `ConfigField.type` 是自由字符串，前端对未知 type 一律降级为 text 输入。
 
-### 3.6 参考实现（`mateclaw-plugin-sample`）
+### 3.6 参考实现（`sie-master-plugin-sample`）
 
 sample 模块增加一个最小 `PluginSearchProvider` 实现（如包装一个可配 baseUrl+apiKey 的通用 HTTP 搜索 API），manifest 声明 `type: "search"` + config schema——同时充当文档示例与集成测试素材。
 

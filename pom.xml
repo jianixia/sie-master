@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>vip.mate</groupId>
-    <artifactId>mateclaw</artifactId>
+    <artifactId>sie-master</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
@@ -14,11 +14,11 @@
 
     <!-- Reactor modules. Keep plugin-api before consumers for predictable local builds. -->
     <modules>
-        <module>mateclaw-plugin-api</module>
-        <module>mateclaw-server</module>
-        <module>mateclaw-plugin-sample</module>
-        <module>mateclaw-plugin-search-sample</module>
-        <module>mateclaw-plugin-mem0</module>
+        <module>sie-master-plugin-api</module>
+        <module>sie-master-server</module>
+        <module>sie-master-plugin-sample</module>
+        <module>sie-master-plugin-search-sample</module>
+        <module>sie-master-plugin-mem0</module>
     </modules>
 
     <properties>
@@ -136,17 +136,17 @@
             <!-- Internal module dependencies share the same revision-controlled version. -->
             <dependency>
                 <groupId>vip.mate</groupId>
-                <artifactId>mateclaw-plugin-api</artifactId>
+                <artifactId>sie-master-plugin-api</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>vip.mate</groupId>
-                <artifactId>mateclaw-server</artifactId>
+                <artifactId>sie-master-server</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>vip.mate</groupId>
-                <artifactId>mateclaw-plugin-sample</artifactId>
+                <artifactId>sie-master-plugin-sample</artifactId>
                 <version>${revision}</version>
             </dependency>
 

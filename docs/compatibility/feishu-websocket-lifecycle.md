@@ -39,7 +39,7 @@ Run the lifecycle and existing channel regressions on Java 21:
 
 ```sh
 JAVA_TOOL_OPTIONS=-Djdk.httpclient.allowRestrictedHeaders=connection \
-  mvn -pl mateclaw-server -am \
+  mvn -pl sie-master-server -am \
   -Dtest='Feishu*Test,ChannelHealthMonitor*Test,ChannelAdapterStalenessTest' \
   -Dsurefire.failIfNoSpecifiedTests=false test
 ```
